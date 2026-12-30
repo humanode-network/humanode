@@ -924,7 +924,6 @@ pub type Executive = frame_executive::Executive<
     Runtime,
     AllPalletsWithSystem,
     (
-        pallet_bioauth::migrations::consumed_auth_ticket_nonces_cleaner::ConsumedAuthTicketNoncesCleaner<Runtime>,
         evm_nonces_recovery::MigrationBrokenNoncesRecovery<
             Runtime,
             ConstU32<1000>,
