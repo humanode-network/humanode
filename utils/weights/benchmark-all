@@ -5,23 +5,32 @@ cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 # Path to the humanode-peer.
 BENCHMARK_HUMANODE_PEER="${BENCHMARK_HUMANODE_PEER:?A path to the humanode-peer is required}"
 
+# Path to the render-weights.
+BENCHMARK_WEIGHTS_RENDERER="${BENCHMARK_WEIGHTS_RENDERER:-"#build"}"
+
 # Benchmark execution result directory.
 BENCHMARK_OUTPUT_DIR="${BENCHMARK_OUTPUT_DIR:-"crates/humanode-runtime/src/weights"}"
 
 # The temporary directory to keep the intermediate benchmark renders.
 BENCHMARK_OUTPUT_TEMP_DIR="${BENCHMARK_OUTPUT_TEMP_DIR:-"target/weights"}"
 
-# The path to save the benchmarking data JSON file at.
-BENCHMARK_OUTPUT_JSON_FILE="${BENCHMARK_OUTPUT_JSON_FILE:-"crates/humanode-runtime/assets/benchmark.json"}"
+# The path to save the analyzed benchmarking data file at; the weight files are rendered from it.
+BENCHMARK_OUTPUT_DATA_FILE="${BENCHMARK_OUTPUT_DATA_FILE:-"crates/humanode-runtime/assets/weights.json"}"
 
 # The path to our custom template.
 BENCHMARK_TEMPLATE_FILE="${BENCHMARK_TEMPLATE_FILE:-"utils/weights/assets/template.hbs"}"
+
+# The path to the template that extracts the analyzed benchmarking data.
+BENCHMARK_DATA_TEMPLATE_FILE="${BENCHMARK_DATA_TEMPLATE_FILE:-"utils/weights/assets/data.hbs"}"
 
 # Skip benchmark computation.
 BENCHMARK_SKIP_COMPUTE="${BENCHMARK_SKIP_COMPUTE:-}"
 
 # A file with the list of omitted pallets.
 BENCHMARK_OMITTED_PALLETS_FILE="${BENCHMARK_OMITTED_PALLETS_FILE:-"utils/weights/assets/omitted-pallets"}"
+
+# A file with the benchmark parameters of particular pallets for the production mode.
+BENCHMARK_PRODUCTION_PARAMS_FILE="${BENCHMARK_PRODUCTION_PARAMS_FILE:-"utils/weights/assets/production-params"}"
 
 case "${BENCHMARK_MODE:?Specify the benchmark mode}" in
 "check")
@@ -50,6 +59,13 @@ if [[ "$BENCHMARK_HUMANODE_PEER" == "#build" ]]; then
   BENCHMARK_HUMANODE_PEER="target/release/humanode-peer"
 fi
 
+# The weight files are not rendered in the check mode, and the built-in template is rendered by
+# the benchmarking CLI itself, so the render-weights is not needed then.
+if [[ "$BENCHMARK_WEIGHTS_RENDERER" == "#build" && "$BENCHMARK_MODE" != "check" && "$BENCHMARK_TEMPLATE_FILE" != "#built-in" ]]; then
+  cargo build --bin render-weights
+  BENCHMARK_WEIGHTS_RENDERER="target/debug/render-weights"
+fi
+
 BENCH_COMMAND_BASE=(
   "$BENCHMARK_HUMANODE_PEER"
   benchmark
@@ -62,39 +78,76 @@ BENCH_LIST_COMMAND=(
   --list
 )
 
-# The directory to keep the per-pallet benchmarking data JSON files at.
-BENCHMARK_OUTPUT_TEMP_JSON_DIR="$BENCHMARK_OUTPUT_TEMP_DIR/json"
+# The directory the benchmarking CLI renders the per-pallet files to.
+BENCHMARK_OUTPUT_TEMP_RENDER_DIR="$BENCHMARK_OUTPUT_TEMP_DIR/render"
 
-# The pallet and the JSON file are added to this command for each of the benchmarked pallets.
+# The pallet and its benchmark parameters are added to this command for each of the benchmarked
+# pallets.
+# The proof size is not used by this chain: its estimation is turned off as far as the
+# benchmarking CLI allows, and our template sets it to zero in the weights.
 BENCH_COMPUTE_COMMAND=(
   "${BENCH_COMMAND_BASE[@]}"
   --chain benchmark
   --extrinsic '*'
-  --output "$BENCHMARK_OUTPUT_TEMP_DIR"
-  --steps "${BENCHMARK_STEPS:-"$DEFAULT_STEPS"}"
-  --repeat "${BENCHMARK_REPEAT:-"$DEFAULT_REPEAT"}"
-  --external-repeat "${BENCHMARK_EXTERNAL_REPEAT:-"$DEFAULT_EXTERNAL_REPEAT"}"
-)
-
-BENCH_COMPUTE_COMMAND+=("$@")
-
-BENCH_RENDER_COMMAND=(
-  "${BENCH_COMMAND_BASE[@]}"
-  --json-input "$BENCHMARK_OUTPUT_JSON_FILE"
-  --output "$BENCHMARK_OUTPUT_DIR"
+  --default-pov-mode ignored
+  --output "$BENCHMARK_OUTPUT_TEMP_RENDER_DIR"
 )
 
 if [[ "$BENCHMARK_TEMPLATE_FILE" != "#built-in" ]]; then
-  BENCH_RENDER_COMMAND+=(
+  # TODO(#1716): the benchmarking CLI only exposes the analyzed data to the templates, so the data
+  # is extracted by rendering a template that prints it as JSON, in the same run that computes
+  # the benchmarks.
+  # This way the raw benchmarking data, which is large in the production mode, does not have to
+  # be stored and read back.
+  BENCH_COMPUTE_COMMAND+=(
+    --template "$BENCHMARK_DATA_TEMPLATE_FILE"
+  )
+
+  BENCH_RENDER_COMMAND=(
+    "$BENCHMARK_WEIGHTS_RENDERER"
+    --data-file "$BENCHMARK_OUTPUT_DATA_FILE"
     --template "$BENCHMARK_TEMPLATE_FILE"
+    --output "$BENCHMARK_OUTPUT_DIR"
+  )
+else
+  # The built-in template is only available to the benchmarking CLI, so the weight files are
+  # rendered by it in the same run that computes the benchmarks, and there is no data file.
+  BENCH_RENDER_COMMAND=(
+    cp
+    -R
+    "$BENCHMARK_OUTPUT_TEMP_RENDER_DIR/."
+    "$BENCHMARK_OUTPUT_DIR"
   )
 fi
+
+BENCH_COMPUTE_COMMAND+=("$@")
 
 # Lists the pallets to benchmark: the ones that have benchmarks, except for the omitted ones.
 list_pallets() {
   "${BENCH_LIST_COMMAND[@]}" |
     awk -F ', ' 'NR > 1 && !seen[$1]++ { print $1 }' |
     grep -vxFf "$BENCHMARK_OMITTED_PALLETS_FILE"
+}
+
+# Prints the value of a benchmark parameter to use for a pallet.
+# The value passed via the environment takes precedence, then goes the value from the production
+# params file when in the production mode, and then the default of the mode.
+pallet_param() {
+  local PALLET="$1"
+  local NAME="$2"
+  local ENV_VALUE="$3"
+  local DEFAULT_VALUE="$4"
+  local FILE_VALUE=""
+
+  if [[ "$BENCHMARK_MODE" == "production" ]]; then
+    FILE_VALUE="$(
+      awk -v pallet="$PALLET" -v name="$NAME" \
+        '$1 == pallet && $2 == name { print $3 }' \
+        "$BENCHMARK_PRODUCTION_PARAMS_FILE"
+    )"
+  fi
+
+  printf "%s" "${ENV_VALUE:-"${FILE_VALUE:-"$DEFAULT_VALUE"}"}"
 }
 
 list_mods() {
@@ -111,32 +164,35 @@ printf "=> Mode: \n%s\n" "$BENCHMARK_MODE"
 printf "=> Benchmark computation command: \n%s\n" "${BENCH_COMPUTE_COMMAND[*]}"
 printf "=> Weight files rendering command: \n%s\n" "${BENCH_RENDER_COMMAND[*]}"
 printf "=> Saving weight files to: \n%s\n" "$BENCHMARK_OUTPUT_DIR"
-printf "=> Saving JSON file to: \n%s\n" "$BENCHMARK_OUTPUT_JSON_FILE"
+printf "=> Saving analyzed data file to: \n%s\n" "$BENCHMARK_OUTPUT_DATA_FILE"
 
 printf "=> Benchmark computation:\n"
 if [[ "$BENCHMARK_SKIP_COMPUTE" == "true" ]]; then
   printf "Skipped..."
 else
-  rm -rf "$BENCHMARK_OUTPUT_TEMP_JSON_DIR"
+  rm -rf "$BENCHMARK_OUTPUT_TEMP_RENDER_DIR"
   mkdir -p \
-    "$(dirname "$BENCHMARK_OUTPUT_JSON_FILE")" \
     "$BENCHMARK_OUTPUT_TEMP_DIR" \
-    "$BENCHMARK_OUTPUT_TEMP_JSON_DIR"
+    "$BENCHMARK_OUTPUT_TEMP_RENDER_DIR"
 
   PALLETS_LIST="$(list_pallets)"
   readarray -t PALLETS <<<"$PALLETS_LIST"
 
-  JSON_FILES=()
   for PALLET in "${PALLETS[@]}"; do
     printf "Benchmarking \"%s\"\n" "$PALLET"
-    JSON_FILE="$BENCHMARK_OUTPUT_TEMP_JSON_DIR/$PALLET.json"
-    "${BENCH_COMPUTE_COMMAND[@]}" --pallet "$PALLET" --json-file "$JSON_FILE"
-    JSON_FILES+=("$JSON_FILE")
-  done
+    "${BENCH_COMPUTE_COMMAND[@]}" \
+      --pallet "$PALLET" \
+      --steps "$(pallet_param "$PALLET" steps "${BENCHMARK_STEPS:-}" "$DEFAULT_STEPS")" \
+      --repeat "$(pallet_param "$PALLET" repeat "${BENCHMARK_REPEAT:-}" "$DEFAULT_REPEAT")" \
+      --external-repeat "$(pallet_param "$PALLET" external-repeat "${BENCHMARK_EXTERNAL_REPEAT:-}" "$DEFAULT_EXTERNAL_REPEAT")"
 
-  # Each per-pallet JSON file holds an array of the benchmark results, and the arrays are
-  # concatenated into the resulting JSON file in the order the pallets were benchmarked.
-  jq --slurp 'add' "${JSON_FILES[@]}" >"$BENCHMARK_OUTPUT_JSON_FILE"
+    # The template that extracts the analyzed data prints the values into JSON as they are, and
+    # the raw benchmarking data is not kept, so the data is checked right away to not find out
+    # that it is broken only after all the pallets are benchmarked.
+    if [[ "$BENCHMARK_MODE" != "check" && "$BENCHMARK_TEMPLATE_FILE" != "#built-in" ]]; then
+      jq empty "$BENCHMARK_OUTPUT_TEMP_RENDER_DIR"/*.rs
+    fi
+  done
 fi
 
 if [[ "$BENCHMARK_MODE" == "check" ]]; then
@@ -144,19 +200,26 @@ if [[ "$BENCHMARK_MODE" == "check" ]]; then
   exit 0
 fi
 
+if [[ "$BENCHMARK_TEMPLATE_FILE" != "#built-in" ]]; then
+  printf "=> Analyzed data file assembling:\n"
+  if [[ "$BENCHMARK_SKIP_COMPUTE" == "true" ]]; then
+    printf "Skipped..."
+  else
+    mkdir -p "$(dirname "$BENCHMARK_OUTPUT_DATA_FILE")"
+
+    # The benchmarking CLI renders a file per pallet, and each of them holds a JSON object here;
+    # the objects are collected into an array in the resulting data file.
+    # The benchmarking CLI lists the component ranges in an arbitrary order that changes from run
+    # to run, so they are sorted to keep the data file stable.
+    jq --slurp 'map(.benchmarks |= map(.component_ranges |= sort_by(.name)))' \
+      "$BENCHMARK_OUTPUT_TEMP_RENDER_DIR"/*.rs >"$BENCHMARK_OUTPUT_DATA_FILE"
+  fi
+fi
+
 printf "=> Weight files rendering:\n"
 rm -rf "$BENCHMARK_OUTPUT_DIR"
 mkdir -p "$BENCHMARK_OUTPUT_DIR"
 "${BENCH_RENDER_COMMAND[@]}"
-
-printf "=> Clearing out omitted pallets weights:\n"
-readarray -t OMITTED_PALLETS <"$BENCHMARK_OMITTED_PALLETS_FILE"
-
-for OMITTED_PALLET in "${OMITTED_PALLETS[@]}"; do
-  FILE="$BENCHMARK_OUTPUT_DIR/$OMITTED_PALLET.rs"
-  printf "Removing \"%s\"\n" "$FILE"
-  rm -f "$FILE"
-done
 
 printf "=> Rendering mod.rs:\n"
 MODS_LIST="$(list_mods)"

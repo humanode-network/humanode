@@ -1,0 +1,57 @@
+{
+  "pallet": "{{pallet}}",
+  "instance": "{{instance}}",
+  "benchmarks": [
+    {{#each benchmarks as |benchmark|}}
+    {
+      "name": "{{benchmark.name}}",
+      "components": [
+        {{#each benchmark.components as |c|}}
+        { "name": "{{c.name}}", "is_used": {{c.is_used}} }{{#unless @last}},{{/unless}}
+        {{/each}}
+      ],
+      "base_weight": {{benchmark.base_weight}},
+      "base_reads": {{benchmark.base_reads}},
+      "base_writes": {{benchmark.base_writes}},
+      "base_calculated_proof_size": {{benchmark.base_calculated_proof_size}},
+      "base_recorded_proof_size": {{benchmark.base_recorded_proof_size}},
+      "component_weight": [
+        {{#each benchmark.component_weight as |cs|}}
+        { "name": "{{cs.name}}", "slope": {{cs.slope}}, "error": {{cs.error}} }{{#unless @last}},{{/unless}}
+        {{/each}}
+      ],
+      "component_reads": [
+        {{#each benchmark.component_reads as |cs|}}
+        { "name": "{{cs.name}}", "slope": {{cs.slope}}, "error": {{cs.error}} }{{#unless @last}},{{/unless}}
+        {{/each}}
+      ],
+      "component_writes": [
+        {{#each benchmark.component_writes as |cs|}}
+        { "name": "{{cs.name}}", "slope": {{cs.slope}}, "error": {{cs.error}} }{{#unless @last}},{{/unless}}
+        {{/each}}
+      ],
+      "component_calculated_proof_size": [
+        {{#each benchmark.component_calculated_proof_size as |cs|}}
+        { "name": "{{cs.name}}", "slope": {{cs.slope}}, "error": {{cs.error}} }{{#unless @last}},{{/unless}}
+        {{/each}}
+      ],
+      "component_recorded_proof_size": [
+        {{#each benchmark.component_recorded_proof_size as |cs|}}
+        { "name": "{{cs.name}}", "slope": {{cs.slope}}, "error": {{cs.error}} }{{#unless @last}},{{/unless}}
+        {{/each}}
+      ],
+      "component_ranges": [
+        {{#each benchmark.component_ranges as |range|}}
+        { "name": "{{range.name}}", "min": {{range.min}}, "max": {{range.max}} }{{#unless @last}},{{/unless}}
+        {{/each}}
+      ],
+      "comments": [
+        {{#each benchmark.comments as |comment|}}
+        "{{comment}}"{{#unless @last}},{{/unless}}
+        {{/each}}
+      ],
+      "min_execution_time": {{benchmark.min_execution_time}}
+    }{{#unless @last}},{{/unless}}
+    {{/each}}
+  ]
+}
