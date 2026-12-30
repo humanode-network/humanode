@@ -56,13 +56,21 @@ BENCH_COMMAND_BASE=(
   pallet
 )
 
+BENCH_LIST_COMMAND=(
+  "${BENCH_COMMAND_BASE[@]}"
+  --chain benchmark
+  --list
+)
+
+# The directory to keep the per-pallet benchmarking data JSON files at.
+BENCHMARK_OUTPUT_TEMP_JSON_DIR="$BENCHMARK_OUTPUT_TEMP_DIR/json"
+
+# The pallet and the JSON file are added to this command for each of the benchmarked pallets.
 BENCH_COMPUTE_COMMAND=(
   "${BENCH_COMMAND_BASE[@]}"
   --chain benchmark
-  --pallet '*'
   --extrinsic '*'
   --output "$BENCHMARK_OUTPUT_TEMP_DIR"
-  --json-file "$BENCHMARK_OUTPUT_JSON_FILE"
   --steps "${BENCHMARK_STEPS:-"$DEFAULT_STEPS"}"
   --repeat "${BENCHMARK_REPEAT:-"$DEFAULT_REPEAT"}"
   --external-repeat "${BENCHMARK_EXTERNAL_REPEAT:-"$DEFAULT_EXTERNAL_REPEAT"}"
@@ -81,6 +89,13 @@ if [[ "$BENCHMARK_TEMPLATE_FILE" != "#built-in" ]]; then
     --template "$BENCHMARK_TEMPLATE_FILE"
   )
 fi
+
+# Lists the pallets to benchmark: the ones that have benchmarks, except for the omitted ones.
+list_pallets() {
+  "${BENCH_LIST_COMMAND[@]}" |
+    awk -F ', ' 'NR > 1 && !seen[$1]++ { print $1 }' |
+    grep -vxFf "$BENCHMARK_OMITTED_PALLETS_FILE"
+}
 
 list_mods() {
   find "$BENCHMARK_OUTPUT_DIR" \
@@ -102,11 +117,26 @@ printf "=> Benchmark computation:\n"
 if [[ "$BENCHMARK_SKIP_COMPUTE" == "true" ]]; then
   printf "Skipped..."
 else
+  rm -rf "$BENCHMARK_OUTPUT_TEMP_JSON_DIR"
   mkdir -p \
     "$(dirname "$BENCHMARK_OUTPUT_JSON_FILE")" \
-    "$BENCHMARK_OUTPUT_TEMP_DIR"
+    "$BENCHMARK_OUTPUT_TEMP_DIR" \
+    "$BENCHMARK_OUTPUT_TEMP_JSON_DIR"
 
-  "${BENCH_COMPUTE_COMMAND[@]}"
+  PALLETS_LIST="$(list_pallets)"
+  readarray -t PALLETS <<<"$PALLETS_LIST"
+
+  JSON_FILES=()
+  for PALLET in "${PALLETS[@]}"; do
+    printf "Benchmarking \"%s\"\n" "$PALLET"
+    JSON_FILE="$BENCHMARK_OUTPUT_TEMP_JSON_DIR/$PALLET.json"
+    "${BENCH_COMPUTE_COMMAND[@]}" --pallet "$PALLET" --json-file "$JSON_FILE"
+    JSON_FILES+=("$JSON_FILE")
+  done
+
+  # Each per-pallet JSON file holds an array of the benchmark results, and the arrays are
+  # concatenated into the resulting JSON file in the order the pallets were benchmarked.
+  jq --slurp 'add' "${JSON_FILES[@]}" >"$BENCHMARK_OUTPUT_JSON_FILE"
 fi
 
 if [[ "$BENCHMARK_MODE" == "check" ]]; then
