@@ -34,8 +34,8 @@ impl<T: frame_system::Config> pallet_multisig::WeightInfo for WeightInfo<T> {
       .saturating_add(T::DbWeight::get().reads(1))
       .saturating_add(T::DbWeight::get().writes(1))
   }
-  /// The range of component `z` is `[0, 10000]`.
   /// The range of component `s` is `[3, 128]`.
+  /// The range of component `z` is `[0, 10000]`.
   fn as_multi_approve(s: u32, z: u32, ) -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `248`

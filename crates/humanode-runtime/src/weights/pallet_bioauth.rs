@@ -11,8 +11,8 @@ use sp_std::marker::PhantomData;
 /// Weight functions for `pallet_bioauth`.
 pub struct WeightInfo<T>(PhantomData<T>);
 impl<T: frame_system::Config> pallet_bioauth::WeightInfo for WeightInfo<T> {
-  /// The range of component `n` is `[0, 30719999]`.
   /// The range of component `a` is `[0, 3071]`.
+  /// The range of component `n` is `[0, 30719999]`.
   fn authenticate(a: u32, n: u32, ) -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `183 + a * (40 ±0) + n * (19 ±0)`

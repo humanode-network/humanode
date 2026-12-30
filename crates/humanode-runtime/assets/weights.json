@@ -1,0 +1,1355 @@
+[
+  {
+    "pallet": "frame_system",
+    "instance": "SystemBench :: < Runtime >",
+    "benchmarks": [
+      {
+        "name": "remark",
+        "components": [
+          {
+            "name": "b",
+            "is_used": false
+          }
+        ],
+        "base_weight": 385000000,
+        "base_reads": 0,
+        "base_writes": 0,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 0,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [
+          {
+            "name": "b",
+            "min": 0,
+            "max": 3932160
+          }
+        ],
+        "comments": [],
+        "min_execution_time": 1000
+      },
+      {
+        "name": "remark_with_event",
+        "components": [
+          {
+            "name": "b",
+            "is_used": false
+          }
+        ],
+        "base_weight": 4080000000,
+        "base_reads": 0,
+        "base_writes": 0,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 0,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [
+          {
+            "name": "b",
+            "min": 0,
+            "max": 3932160
+          }
+        ],
+        "comments": [],
+        "min_execution_time": 4000
+      },
+      {
+        "name": "set_heap_pages",
+        "components": [],
+        "base_weight": 4000000,
+        "base_reads": 1,
+        "base_writes": 2,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 0,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 4000
+      },
+      {
+        "name": "set_code",
+        "components": [],
+        "base_weight": 70623000000,
+        "base_reads": 1,
+        "base_writes": 2,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 0,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 70623000
+      },
+      {
+        "name": "set_storage",
+        "components": [
+          {
+            "name": "i",
+            "is_used": false
+          }
+        ],
+        "base_weight": 593000000,
+        "base_reads": 0,
+        "base_writes": 1000,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 0,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [
+          {
+            "name": "i",
+            "min": 0,
+            "max": 1000
+          }
+        ],
+        "comments": [],
+        "min_execution_time": 2000
+      },
+      {
+        "name": "kill_storage",
+        "components": [
+          {
+            "name": "i",
+            "is_used": false
+          }
+        ],
+        "base_weight": 509000000,
+        "base_reads": 0,
+        "base_writes": 1000,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 0,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [
+          {
+            "name": "i",
+            "min": 0,
+            "max": 1000
+          }
+        ],
+        "comments": [],
+        "min_execution_time": 2000
+      },
+      {
+        "name": "kill_prefix",
+        "components": [
+          {
+            "name": "p",
+            "is_used": false
+          }
+        ],
+        "base_weight": 1145000000,
+        "base_reads": 1000,
+        "base_writes": 1000,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 182,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [
+          {
+            "name": "p",
+            "slope": 69,
+            "error": 0
+          }
+        ],
+        "component_ranges": [
+          {
+            "name": "p",
+            "min": 0,
+            "max": 1000
+          }
+        ],
+        "comments": [],
+        "min_execution_time": 4000
+      }
+    ]
+  },
+  {
+    "pallet": "pallet_balances",
+    "instance": "Balances",
+    "benchmarks": [
+      {
+        "name": "transfer_allow_death",
+        "components": [],
+        "base_weight": 37000000,
+        "base_reads": 2,
+        "base_writes": 2,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 103,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 37000
+      },
+      {
+        "name": "transfer_keep_alive",
+        "components": [],
+        "base_weight": 20000000,
+        "base_reads": 1,
+        "base_writes": 1,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 0,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 20000
+      },
+      {
+        "name": "force_set_balance_creating",
+        "components": [],
+        "base_weight": 9000000,
+        "base_reads": 1,
+        "base_writes": 1,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 103,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 9000
+      },
+      {
+        "name": "force_set_balance_killing",
+        "components": [],
+        "base_weight": 12000000,
+        "base_reads": 1,
+        "base_writes": 1,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 103,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 12000
+      },
+      {
+        "name": "force_transfer",
+        "components": [],
+        "base_weight": 38000000,
+        "base_reads": 3,
+        "base_writes": 3,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 242,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 38000
+      },
+      {
+        "name": "transfer_all",
+        "components": [],
+        "base_weight": 24000000,
+        "base_reads": 1,
+        "base_writes": 1,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 0,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 24000
+      },
+      {
+        "name": "force_unreserve",
+        "components": [],
+        "base_weight": 11000000,
+        "base_reads": 1,
+        "base_writes": 1,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 103,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 11000
+      },
+      {
+        "name": "upgrade_accounts",
+        "components": [
+          {
+            "name": "u",
+            "is_used": false
+          }
+        ],
+        "base_weight": 7975000000,
+        "base_reads": 1000,
+        "base_writes": 1000,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 0,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [
+          {
+            "name": "u",
+            "slope": 135,
+            "error": 0
+          }
+        ],
+        "component_ranges": [
+          {
+            "name": "u",
+            "min": 1,
+            "max": 1000
+          }
+        ],
+        "comments": [],
+        "min_execution_time": 10000
+      }
+    ]
+  },
+  {
+    "pallet": "pallet_bioauth",
+    "instance": "Bioauth",
+    "benchmarks": [
+      {
+        "name": "authenticate",
+        "components": [
+          {
+            "name": "a",
+            "is_used": true
+          },
+          {
+            "name": "n",
+            "is_used": true
+          }
+        ],
+        "base_weight": 123000000,
+        "base_reads": 4,
+        "base_writes": 2,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 183,
+        "component_weight": [
+          {
+            "name": "a",
+            "slope": 27114099,
+            "error": 96713286
+          },
+          {
+            "name": "n",
+            "slope": 122564,
+            "error": 9668
+          }
+        ],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [
+          {
+            "name": "a",
+            "slope": 40,
+            "error": 0
+          },
+          {
+            "name": "n",
+            "slope": 19,
+            "error": 0
+          }
+        ],
+        "component_ranges": [
+          {
+            "name": "a",
+            "min": 0,
+            "max": 3071
+          },
+          {
+            "name": "n",
+            "min": 0,
+            "max": 30719999
+          }
+        ],
+        "comments": [],
+        "min_execution_time": 123000
+      },
+      {
+        "name": "set_robonode_public_key",
+        "components": [
+          {
+            "name": "a",
+            "is_used": false
+          }
+        ],
+        "base_weight": 4000000,
+        "base_reads": 0,
+        "base_writes": 2,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 0,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [
+          {
+            "name": "a",
+            "min": 0,
+            "max": 3072
+          }
+        ],
+        "comments": [],
+        "min_execution_time": 3000
+      },
+      {
+        "name": "on_initialize",
+        "components": [
+          {
+            "name": "a",
+            "is_used": false
+          }
+        ],
+        "base_weight": 99000000,
+        "base_reads": 2,
+        "base_writes": 1,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 141,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [
+          {
+            "name": "a",
+            "slope": 40,
+            "error": 0
+          }
+        ],
+        "component_ranges": [
+          {
+            "name": "a",
+            "min": 0,
+            "max": 3072
+          }
+        ],
+        "comments": [],
+        "min_execution_time": 6000
+      }
+    ]
+  },
+  {
+    "pallet": "pallet_evm_accounts_mapping",
+    "instance": "EvmAccountsMapping",
+    "benchmarks": [
+      {
+        "name": "claim_account",
+        "components": [],
+        "base_weight": 54000000,
+        "base_reads": 4,
+        "base_writes": 2,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 132,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 54000
+      }
+    ]
+  },
+  {
+    "pallet": "pallet_fixed_validators_set",
+    "instance": "FixedValidatorsSet",
+    "benchmarks": [
+      {
+        "name": "update_set",
+        "components": [],
+        "base_weight": 33000000,
+        "base_reads": 0,
+        "base_writes": 1,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 0,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 33000
+      }
+    ]
+  },
+  {
+    "pallet": "pallet_humanode_fee_params",
+    "instance": "HumanodeFeeParams",
+    "benchmarks": [
+      {
+        "name": "set_native_fee_multiplier",
+        "components": [],
+        "base_weight": 9000000,
+        "base_reads": 0,
+        "base_writes": 1,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 0,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 9000
+      },
+      {
+        "name": "set_evm_fee_multiplier",
+        "components": [],
+        "base_weight": 9000000,
+        "base_reads": 0,
+        "base_writes": 1,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 0,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 9000
+      }
+    ]
+  },
+  {
+    "pallet": "pallet_humanode_session",
+    "instance": "HumanodeSession",
+    "benchmarks": [
+      {
+        "name": "ban",
+        "components": [
+          {
+            "name": "b",
+            "is_used": false
+          }
+        ],
+        "base_weight": 116000000,
+        "base_reads": 2,
+        "base_writes": 1,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 266,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [
+          {
+            "name": "b",
+            "slope": 32,
+            "error": 0
+          }
+        ],
+        "component_ranges": [
+          {
+            "name": "b",
+            "min": 0,
+            "max": 3071
+          }
+        ],
+        "comments": [],
+        "min_execution_time": 10000
+      },
+      {
+        "name": "unban",
+        "components": [
+          {
+            "name": "b",
+            "is_used": false
+          }
+        ],
+        "base_weight": 90000000,
+        "base_reads": 1,
+        "base_writes": 1,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 204,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [
+          {
+            "name": "b",
+            "slope": 32,
+            "error": 0
+          }
+        ],
+        "component_ranges": [
+          {
+            "name": "b",
+            "min": 1,
+            "max": 3072
+          }
+        ],
+        "comments": [],
+        "min_execution_time": 8000
+      }
+    ]
+  },
+  {
+    "pallet": "pallet_im_online",
+    "instance": "ImOnline",
+    "benchmarks": [
+      {
+        "name": "validate_unsigned_and_then_heartbeat",
+        "components": [
+          {
+            "name": "k",
+            "is_used": true
+          },
+          {
+            "name": "e",
+            "is_used": true
+          }
+        ],
+        "base_weight": 47570115,
+        "base_reads": 5,
+        "base_writes": 1,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 260,
+        "component_weight": [
+          {
+            "name": "k",
+            "slope": 46046,
+            "error": 24272
+          },
+          {
+            "name": "e",
+            "slope": 383838,
+            "error": 244936
+          }
+        ],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [
+          {
+            "name": "k",
+            "slope": 32,
+            "error": 0
+          }
+        ],
+        "component_ranges": [
+          {
+            "name": "e",
+            "min": 1,
+            "max": 100
+          },
+          {
+            "name": "k",
+            "min": 1,
+            "max": 1000
+          }
+        ],
+        "comments": [],
+        "min_execution_time": 86000
+      }
+    ]
+  },
+  {
+    "pallet": "pallet_multisig",
+    "instance": "Multisig",
+    "benchmarks": [
+      {
+        "name": "as_multi_threshold_1",
+        "components": [
+          {
+            "name": "z",
+            "is_used": false
+          }
+        ],
+        "base_weight": 9000000,
+        "base_reads": 0,
+        "base_writes": 0,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 0,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [
+          {
+            "name": "z",
+            "min": 0,
+            "max": 10000
+          }
+        ],
+        "comments": [],
+        "min_execution_time": 9000
+      },
+      {
+        "name": "as_multi_create",
+        "components": [
+          {
+            "name": "s",
+            "is_used": true
+          },
+          {
+            "name": "z",
+            "is_used": true
+          }
+        ],
+        "base_weight": 22936507,
+        "base_reads": 1,
+        "base_writes": 1,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 138,
+        "component_weight": [
+          {
+            "name": "s",
+            "slope": 31746,
+            "error": 0
+          },
+          {
+            "name": "z",
+            "slope": 700,
+            "error": 0
+          }
+        ],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [
+          {
+            "name": "s",
+            "slope": 3,
+            "error": 0
+          }
+        ],
+        "component_ranges": [
+          {
+            "name": "s",
+            "min": 2,
+            "max": 128
+          },
+          {
+            "name": "z",
+            "min": 0,
+            "max": 10000
+          }
+        ],
+        "comments": [],
+        "min_execution_time": 27000
+      },
+      {
+        "name": "as_multi_approve",
+        "components": [
+          {
+            "name": "s",
+            "is_used": true
+          },
+          {
+            "name": "z",
+            "is_used": true
+          }
+        ],
+        "base_weight": 13416000,
+        "base_reads": 1,
+        "base_writes": 1,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 248,
+        "component_weight": [
+          {
+            "name": "s",
+            "slope": 28000,
+            "error": 6928
+          },
+          {
+            "name": "z",
+            "slope": 1050,
+            "error": 86
+          }
+        ],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [
+          {
+            "name": "s",
+            "min": 3,
+            "max": 128
+          },
+          {
+            "name": "z",
+            "min": 0,
+            "max": 10000
+          }
+        ],
+        "comments": [],
+        "min_execution_time": 17000
+      },
+      {
+        "name": "as_multi_complete",
+        "components": [
+          {
+            "name": "s",
+            "is_used": true
+          },
+          {
+            "name": "z",
+            "is_used": true
+          }
+        ],
+        "base_weight": 19857142,
+        "base_reads": 2,
+        "base_writes": 2,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 281,
+        "component_weight": [
+          {
+            "name": "s",
+            "slope": 71428,
+            "error": 27492
+          },
+          {
+            "name": "z",
+            "slope": 1200,
+            "error": 346
+          }
+        ],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [
+          {
+            "name": "s",
+            "slope": 34,
+            "error": 0
+          }
+        ],
+        "component_ranges": [
+          {
+            "name": "s",
+            "min": 2,
+            "max": 128
+          },
+          {
+            "name": "z",
+            "min": 0,
+            "max": 10000
+          }
+        ],
+        "comments": [],
+        "min_execution_time": 29000
+      },
+      {
+        "name": "approve_as_multi_create",
+        "components": [
+          {
+            "name": "s",
+            "is_used": false
+          }
+        ],
+        "base_weight": 24000000,
+        "base_reads": 1,
+        "base_writes": 1,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 138,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [
+          {
+            "name": "s",
+            "slope": 3,
+            "error": 0
+          }
+        ],
+        "component_ranges": [
+          {
+            "name": "s",
+            "min": 2,
+            "max": 128
+          }
+        ],
+        "comments": [],
+        "min_execution_time": 19000
+      },
+      {
+        "name": "approve_as_multi_approve",
+        "components": [
+          {
+            "name": "s",
+            "is_used": false
+          }
+        ],
+        "base_weight": 17000000,
+        "base_reads": 1,
+        "base_writes": 1,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 248,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [
+          {
+            "name": "s",
+            "min": 2,
+            "max": 128
+          }
+        ],
+        "comments": [],
+        "min_execution_time": 12000
+      },
+      {
+        "name": "cancel_as_multi",
+        "components": [
+          {
+            "name": "s",
+            "is_used": false
+          }
+        ],
+        "base_weight": 25000000,
+        "base_reads": 1,
+        "base_writes": 1,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 345,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [
+          {
+            "name": "s",
+            "slope": 2,
+            "error": 0
+          }
+        ],
+        "component_ranges": [
+          {
+            "name": "s",
+            "min": 2,
+            "max": 128
+          }
+        ],
+        "comments": [],
+        "min_execution_time": 21000
+      }
+    ]
+  },
+  {
+    "pallet": "pallet_native_to_evm_swap",
+    "instance": "NativeToEvmSwap",
+    "benchmarks": [
+      {
+        "name": "swap",
+        "components": [],
+        "base_weight": 72000000,
+        "base_reads": 10,
+        "base_writes": 5,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 995,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 72000
+      },
+      {
+        "name": "swap_keep_alive",
+        "components": [],
+        "base_weight": 71000000,
+        "base_reads": 10,
+        "base_writes": 5,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 995,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 71000
+      }
+    ]
+  },
+  {
+    "pallet": "pallet_sudo",
+    "instance": "Sudo",
+    "benchmarks": [
+      {
+        "name": "set_key",
+        "components": [],
+        "base_weight": 9000000,
+        "base_reads": 1,
+        "base_writes": 1,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 132,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 9000
+      },
+      {
+        "name": "sudo",
+        "components": [],
+        "base_weight": 10000000,
+        "base_reads": 1,
+        "base_writes": 0,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 132,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 10000
+      },
+      {
+        "name": "sudo_as",
+        "components": [],
+        "base_weight": 10000000,
+        "base_reads": 1,
+        "base_writes": 0,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 132,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 10000
+      }
+    ]
+  },
+  {
+    "pallet": "pallet_timestamp",
+    "instance": "Timestamp",
+    "benchmarks": [
+      {
+        "name": "set",
+        "components": [],
+        "base_weight": 9000000,
+        "base_reads": 2,
+        "base_writes": 1,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 311,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 9000
+      },
+      {
+        "name": "on_finalize",
+        "components": [],
+        "base_weight": 4000000,
+        "base_reads": 0,
+        "base_writes": 0,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 94,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 4000
+      }
+    ]
+  },
+  {
+    "pallet": "pallet_token_claims",
+    "instance": "TokenClaims",
+    "benchmarks": [
+      {
+        "name": "claim",
+        "components": [],
+        "base_weight": 84000000,
+        "base_reads": 9,
+        "base_writes": 5,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 593,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 84000
+      },
+      {
+        "name": "add_claim",
+        "components": [],
+        "base_weight": 26000000,
+        "base_reads": 3,
+        "base_writes": 4,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 264,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 26000
+      },
+      {
+        "name": "remove_claim",
+        "components": [],
+        "base_weight": 25000000,
+        "base_reads": 3,
+        "base_writes": 4,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 264,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 25000
+      },
+      {
+        "name": "change_claim",
+        "components": [],
+        "base_weight": 25000000,
+        "base_reads": 3,
+        "base_writes": 4,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 264,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 25000
+      }
+    ]
+  },
+  {
+    "pallet": "pallet_utility",
+    "instance": "Utility",
+    "benchmarks": [
+      {
+        "name": "batch",
+        "components": [
+          {
+            "name": "c",
+            "is_used": false
+          }
+        ],
+        "base_weight": 1827000000,
+        "base_reads": 0,
+        "base_writes": 0,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 0,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [
+          {
+            "name": "c",
+            "min": 0,
+            "max": 1000
+          }
+        ],
+        "comments": [],
+        "min_execution_time": 4000
+      },
+      {
+        "name": "as_derivative",
+        "components": [],
+        "base_weight": 3000000,
+        "base_reads": 0,
+        "base_writes": 0,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 0,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 3000
+      },
+      {
+        "name": "batch_all",
+        "components": [
+          {
+            "name": "c",
+            "is_used": false
+          }
+        ],
+        "base_weight": 1949000000,
+        "base_reads": 0,
+        "base_writes": 0,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 0,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [
+          {
+            "name": "c",
+            "min": 0,
+            "max": 1000
+          }
+        ],
+        "comments": [],
+        "min_execution_time": 3000
+      },
+      {
+        "name": "dispatch_as",
+        "components": [],
+        "base_weight": 5000000,
+        "base_reads": 0,
+        "base_writes": 0,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 0,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 5000
+      },
+      {
+        "name": "force_batch",
+        "components": [
+          {
+            "name": "c",
+            "is_used": false
+          }
+        ],
+        "base_weight": 1798000000,
+        "base_reads": 0,
+        "base_writes": 0,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 0,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [
+          {
+            "name": "c",
+            "min": 0,
+            "max": 1000
+          }
+        ],
+        "comments": [],
+        "min_execution_time": 4000
+      }
+    ]
+  },
+  {
+    "pallet": "pallet_vesting",
+    "instance": "Vesting",
+    "benchmarks": [
+      {
+        "name": "unlock",
+        "components": [],
+        "base_weight": 29000000,
+        "base_reads": 6,
+        "base_writes": 3,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 488,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 29000
+      },
+      {
+        "name": "update_schedule",
+        "components": [],
+        "base_weight": 30000000,
+        "base_reads": 6,
+        "base_writes": 3,
+        "base_calculated_proof_size": 0,
+        "base_recorded_proof_size": 488,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [],
+        "min_execution_time": 30000
+      }
+    ]
+  }
+]
