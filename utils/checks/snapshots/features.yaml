@@ -1951,14 +1951,14 @@
     - std
 - name: open-fastrlp-derive 0.1.1
   features: []
-- name: openssl 0.10.72
+- name: openssl 0.10.78
   features:
     - default
 - name: openssl-macros 0.1.1
   features: []
 - name: openssl-probe 0.1.5
   features: []
-- name: openssl-sys 0.9.107
+- name: openssl-sys 0.9.114
   features: []
 - name: pallet-authorship 4.0.0-dev
   features:
@@ -2817,7 +2817,7 @@
     - std
 - name: semver-parser 0.7.0
   features: []
-- name: serde 1.0.219
+- name: serde 1.0.220
   features:
     - alloc
     - default
@@ -2825,10 +2825,16 @@
     - rc
     - serde_derive
     - std
-- name: serde_derive 1.0.219
+- name: serde_core 1.0.220
+  features:
+    - alloc
+    - rc
+    - result
+    - std
+- name: serde_derive 1.0.220
   features:
     - default
-- name: serde_json 1.0.143
+- name: serde_json 1.0.157
   features:
     - alloc
     - default
@@ -4088,6 +4094,8 @@
     - default
     - zeroize_derive
 - name: zeroize_derive 1.4.2
+  features: []
+- name: zmij 1.0.23
   features: []
 - name: zstd 0.11.2+zstd.1.5.2
   features: []
