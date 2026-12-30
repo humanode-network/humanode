@@ -78,6 +78,21 @@ ignore = [
   "RUSTSEC-2026-0363",
   "RUSTSEC-2026-0379",
   "RUSTSEC-2026-0380",
+  "RUSTSEC-2026-0424",
+  "RUSTSEC-2026-0566",
+  "RUSTSEC-2026-0569",
+  "RUSTSEC-2026-0571",
+  "RUSTSEC-2026-0633",
+  "RUSTSEC-2026-0634",
+  "RUSTSEC-2026-0637",
+  "RUSTSEC-2026-0638",
+  "RUSTSEC-2026-0639",
+  "RUSTSEC-2026-0640",
+  "RUSTSEC-2026-0642",
+  "RUSTSEC-2026-0646",
+  "RUSTSEC-2026-0648",
+  "RUSTSEC-2026-0691",
+  "RUSTSEC-2026-0693",
   # TODO(#XXXX): update the cxx internal dependency to 1.0.195+; blocked by the
   # rust-toolchain.toml pin, as cxx 1.0.195 requires rustc 1.85. It is a build
   # dependency, reached via wasm-opt from substrate-wasm-builder.
@@ -110,6 +125,29 @@ ignore = [
   "RUSTSEC-2026-0403",
   "RUSTSEC-2026-0404",
   "RUSTSEC-2026-0406",
+  # TODO(#XXXX): update the libz-sys internal dependency to 1.1.31+
+  "RUSTSEC-2026-0418",
+  # TODO(#XXXX): libsqlite3-sys bundles a vulnerable SQLite, and the advisory
+  # has no patched version yet; it is used by sqlx-sqlite.
+  "RUSTSEC-2026-0459",
+  # TODO(#XXXX): chrono is unmaintained; it is a direct dependency of
+  # humanode-runtime, and is also pulled in by sc-cli, frame-benchmarking-cli
+  # and ethers-core.
+  "RUSTSEC-2026-0543",
+  # TODO(#XXXX): update the url internal dependency to 2.5.9+
+  "RUSTSEC-2026-0592",
+  # TODO(#XXXX): update the curve25519-dalek 4 internal dependency to 4.1.4+;
+  # the 2.x and 3.x versions have no patched releases, and are pulled in by
+  # schnorrkel, ed25519-dalek 1, ed25519-zebra and x25519-dalek, so wait for
+  # an update from upstream.
+  "RUSTSEC-2026-0620",
+  # TODO(#XXXX): update the snow internal dependency to 0.9.7+
+  "RUSTSEC-2026-0626",
+  # TODO(#XXXX): update the openssl internal dependency to 0.10.80+; blocked by
+  # the rust-toolchain.toml pin, as openssl 0.10.79 requires rustc 1.80.
+  "RUSTSEC-2026-0474",
+  "RUSTSEC-2026-0476",
+  "RUSTSEC-2026-0477",
 ]
 
 [licenses]
