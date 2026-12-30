@@ -1,0 +1,11 @@
+[package]
+name = "render-weights"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+weights-renderer = { path = "../weights-renderer" }
+
+anyhow = { workspace = true, features = ["std"] }
+clap = { workspace = true, features = ["derive", "error-context", "help", "std", "usage"] }
