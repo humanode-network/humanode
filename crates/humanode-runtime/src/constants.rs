@@ -115,7 +115,7 @@ pub mod evm_fees {
     ///
     /// Note: this value is intentionally decoupled from the weight-based fee
     /// (see [`crate::constants::fees::WEIGHT_TO_FEE_BASELINE`]): pricing the gas-to-weight mapping
-    /// of the same transfer through the weight-based fee would give ~2 HMND, but Ethereum
+    /// of the same transfer through the weight-based fee would give a different amount, but Ethereum
     /// transactions pay their fees through the EVM gas accounting and not through the transaction
     /// payment, so we set the gas price to target the fee we actually want.
     pub const FEE_PER_GAS_BASELINE: u128 = 47_620_000_000_000;
