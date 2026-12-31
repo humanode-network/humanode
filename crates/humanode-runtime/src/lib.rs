@@ -650,7 +650,7 @@ impl pallet_currency_swap::Config for Runtime {
     type RuntimeEvent = RuntimeEvent;
     type AccountIdTo = EvmAccountId;
     type CurrencySwap = evm_swap::NativeToEvmOneToOne;
-    type WeightInfo = ();
+    type WeightInfo = weights::pallet_currency_swap::WeightInfo<Runtime>;
 }
 
 impl pallet_native_to_evm_swap::Config for Runtime {
@@ -1084,6 +1084,7 @@ mod benches {
         [pallet_babe, Babe]
         [pallet_balances, Balances]
         [pallet_bioauth, Bioauth]
+        [pallet_currency_swap, CurrencySwap]
         [pallet_evm_accounts_mapping, EvmAccountsMapping]
         [pallet_grandpa, Grandpa]
         [pallet_im_online, ImOnline]
