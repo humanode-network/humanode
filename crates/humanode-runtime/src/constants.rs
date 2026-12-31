@@ -93,10 +93,15 @@ pub mod fees {
     ///
     /// We compute the fee to weight multiplier based on the weight of the `balances.transfer` call,
     /// and try to fit the fee such that a single transfer call costs ~1 HMND.
-    pub const WEIGHT_TO_FEE_BASELINE: Balance = 3_317_000_000;
+    /// The transfer also pays for its length (see [`LENGTH_TO_FEE_BASELINE`]), and the ~1 HMND
+    /// is the cost of the weight and the length together.
+    pub const WEIGHT_TO_FEE_BASELINE: Balance = 2_822_000_000;
 
     /// The multiplier to get the fee from length.
-    pub const LENGTH_TO_FEE_BASELINE: Balance = 1;
+    ///
+    /// A byte of an extrinsic costs 0.001 HMND, so that filling a block up to its length limit
+    /// costs about as much as filling it up to its weight limit.
+    pub const LENGTH_TO_FEE_BASELINE: Balance = 1_000_000_000_000_000;
 }
 
 /// EVM fees related constants.
