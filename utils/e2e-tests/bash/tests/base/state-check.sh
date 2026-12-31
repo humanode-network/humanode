@@ -15,12 +15,12 @@ run_with_timeout() {
   ANCHOR="$SECONDS"
   if timeout "$@"; then
     printf "App run lasted for %d seconds and was terminated successfully (which is bad because we expect it to keep running)\n" "$(("$SECONDS" - "$ANCHOR"))" >&2
-    exit
+    exit 1
   else
     EXITCODE="$?"
     if [[ "$EXITCODE" -ne 124 ]]; then
       printf "App run lasted for %d seconds and was terminated with error code %d\n" "$(("$SECONDS" - "$ANCHOR"))" "$EXITCODE" >&2
-      exit
+      exit 1
     else
       printf "App run lasted for %d seconds and was terminated by timeout\n" "$TIME_IN_SEC" >&2
     fi
