@@ -12,65 +12,89 @@ use sp_std::marker::PhantomData;
 pub struct WeightInfo<T>(PhantomData<T>);
 impl<T: frame_system::Config> frame_system::WeightInfo for WeightInfo<T> {
   /// The range of component `b` is `[0, 3932160]`.
-  fn remark(_b: u32, ) -> Weight {
+  fn remark(b: u32, ) -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `0`
     //  Estimated: `0`
-    // Minimum execution time: 1_000_000 picoseconds.
-    Weight::from_parts(385_000_000, 0)
+    // Minimum execution time: 3_266_000 picoseconds.
+    Weight::from_parts(5_982_000, 0)
+      // Standard Error: 0
+      .saturating_add(Weight::from_parts(351, 0).saturating_mul(b.into()))
   }
   /// The range of component `b` is `[0, 3932160]`.
-  fn remark_with_event(_b: u32, ) -> Weight {
+  fn remark_with_event(b: u32, ) -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `0`
     //  Estimated: `0`
-    // Minimum execution time: 4_000_000 picoseconds.
-    Weight::from_parts(4_080_000_000, 0)
+    // Minimum execution time: 9_658_000 picoseconds.
+    Weight::from_parts(13_866_000, 0)
+      // Standard Error: 1
+      .saturating_add(Weight::from_parts(2_113, 0).saturating_mul(b.into()))
   }
+  // Storage: System Digest (r:1 w:1)
+  // Proof Skipped: System Digest (max_values: Some(1), max_size: None, mode: Ignored)
+  // Storage: unknown `0x3a686561707061676573` (r:0 w:1)
+  // Proof Skipped: unknown `0x3a686561707061676573` (r:0 w:1)
   fn set_heap_pages() -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `0`
-    //  Estimated: `0`
-    // Minimum execution time: 4_000_000 picoseconds.
-    Weight::from_parts(4_000_000, 0)
+    //  Estimated: `990`
+    // Minimum execution time: 7_474_000 picoseconds.
+    Weight::from_parts(13_506_000, 0)
       .saturating_add(T::DbWeight::get().reads(1))
       .saturating_add(T::DbWeight::get().writes(2))
   }
+  // Storage: System Digest (r:1 w:1)
+  // Proof Skipped: System Digest (max_values: Some(1), max_size: None, mode: Ignored)
+  // Storage: unknown `0x3a636f6465` (r:0 w:1)
+  // Proof Skipped: unknown `0x3a636f6465` (r:0 w:1)
   fn set_code() -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `0`
-    //  Estimated: `0`
-    // Minimum execution time: 70_623_000_000 picoseconds.
-    Weight::from_parts(70_623_000_000, 0)
+    //  Estimated: `990`
+    // Minimum execution time: 245_487_906_000 picoseconds.
+    Weight::from_parts(277_019_749_000, 0)
       .saturating_add(T::DbWeight::get().reads(1))
       .saturating_add(T::DbWeight::get().writes(2))
   }
+  // Storage: Skipped Metadata (r:0 w:0)
+  // Proof Skipped: Skipped Metadata (max_values: None, max_size: None, mode: Ignored)
   /// The range of component `i` is `[0, 1000]`.
-  fn set_storage(_i: u32, ) -> Weight {
+  fn set_storage(i: u32, ) -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `0`
     //  Estimated: `0`
-    // Minimum execution time: 2_000_000 picoseconds.
-    Weight::from_parts(593_000_000, 0)
-      .saturating_add(T::DbWeight::get().writes(1000))
+    // Minimum execution time: 3_367_000 picoseconds.
+    Weight::from_parts(5_281_000, 0)
+      // Standard Error: 1_583
+      .saturating_add(Weight::from_parts(1_951_013, 0).saturating_mul(i.into()))
+      .saturating_add(T::DbWeight::get().writes((1_u64).saturating_mul(i.into())))
   }
+  // Storage: Skipped Metadata (r:0 w:0)
+  // Proof Skipped: Skipped Metadata (max_values: None, max_size: None, mode: Ignored)
   /// The range of component `i` is `[0, 1000]`.
-  fn kill_storage(_i: u32, ) -> Weight {
+  fn kill_storage(i: u32, ) -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `0`
     //  Estimated: `0`
-    // Minimum execution time: 2_000_000 picoseconds.
-    Weight::from_parts(509_000_000, 0)
-      .saturating_add(T::DbWeight::get().writes(1000))
+    // Minimum execution time: 3_566_000 picoseconds.
+    Weight::from_parts(7_064_000, 0)
+      // Standard Error: 1_439
+      .saturating_add(Weight::from_parts(1_602_526, 0).saturating_mul(i.into()))
+      .saturating_add(T::DbWeight::get().writes((1_u64).saturating_mul(i.into())))
   }
+  // Storage: Skipped Metadata (r:0 w:0)
+  // Proof Skipped: Skipped Metadata (max_values: None, max_size: None, mode: Ignored)
   /// The range of component `p` is `[0, 1000]`.
-  fn kill_prefix(_p: u32, ) -> Weight {
+  fn kill_prefix(p: u32, ) -> Weight {
     // Proof Size summary in bytes:
-    //  Measured:  `182 + p * (69 ±0)`
+    //  Measured:  `136 + p * (69 ±0)`
     //  Estimated: `0`
-    // Minimum execution time: 4_000_000 picoseconds.
-    Weight::from_parts(1_145_000_000, 0)
-      .saturating_add(T::DbWeight::get().reads(1000))
-      .saturating_add(T::DbWeight::get().writes(1000))
+    // Minimum execution time: 7_514_000 picoseconds.
+    Weight::from_parts(8_997_000, 0)
+      // Standard Error: 3_037
+      .saturating_add(Weight::from_parts(4_012_339, 0).saturating_mul(p.into()))
+      .saturating_add(T::DbWeight::get().reads((1_u64).saturating_mul(p.into())))
+      .saturating_add(T::DbWeight::get().writes((1_u64).saturating_mul(p.into())))
   }
 }

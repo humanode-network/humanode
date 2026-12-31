@@ -11,22 +11,54 @@ use sp_std::marker::PhantomData;
 /// Weight functions for `pallet_native_to_evm_swap`.
 pub struct WeightInfo<T>(PhantomData<T>);
 impl<T: frame_system::Config> pallet_native_to_evm_swap::WeightInfo for WeightInfo<T> {
+  // Storage: EvmSystem Account (r:2 w:2)
+  // Proof Skipped: EvmSystem Account (max_values: None, max_size: None, mode: Ignored)
+  // Storage: EvmBalances TotalIssuance (r:1 w:0)
+  // Proof: EvmBalances TotalIssuance (max_values: Some(1), max_size: Some(16), added: 511, mode: Ignored)
+  // Storage: System Account (r:2 w:2)
+  // Proof: System Account (max_values: None, max_size: Some(128), added: 2603, mode: Ignored)
+  // Storage: EthereumChainId ChainId (r:1 w:0)
+  // Proof: EthereumChainId ChainId (max_values: Some(1), max_size: Some(8), added: 503, mode: Ignored)
+  // Storage: HumanodeFeeParams EvmFeeMultiplier (r:1 w:0)
+  // Proof: HumanodeFeeParams EvmFeeMultiplier (max_values: Some(1), max_size: Some(16), added: 511, mode: Ignored)
+  // Storage: EVM AccountCodes (r:2 w:0)
+  // Proof Skipped: EVM AccountCodes (max_values: None, max_size: None, mode: Ignored)
+  // Storage: System Digest (r:1 w:0)
+  // Proof Skipped: System Digest (max_values: Some(1), max_size: None, mode: Ignored)
+  // Storage: Ethereum Pending (r:1 w:1)
+  // Proof Skipped: Ethereum Pending (max_values: Some(1), max_size: None, mode: Ignored)
   fn swap() -> Weight {
     // Proof Size summary in bytes:
-    //  Measured:  `995`
-    //  Estimated: `0`
-    // Minimum execution time: 72_000_000 picoseconds.
-    Weight::from_parts(72_000_000, 0)
-      .saturating_add(T::DbWeight::get().reads(10))
+    //  Measured:  `1089`
+    //  Estimated: `990`
+    // Minimum execution time: 137_880_000 picoseconds.
+    Weight::from_parts(198_954_000, 0)
+      .saturating_add(T::DbWeight::get().reads(11))
       .saturating_add(T::DbWeight::get().writes(5))
   }
+  // Storage: EvmSystem Account (r:2 w:2)
+  // Proof Skipped: EvmSystem Account (max_values: None, max_size: None, mode: Ignored)
+  // Storage: EvmBalances TotalIssuance (r:1 w:0)
+  // Proof: EvmBalances TotalIssuance (max_values: Some(1), max_size: Some(16), added: 511, mode: Ignored)
+  // Storage: System Account (r:2 w:2)
+  // Proof: System Account (max_values: None, max_size: Some(128), added: 2603, mode: Ignored)
+  // Storage: EthereumChainId ChainId (r:1 w:0)
+  // Proof: EthereumChainId ChainId (max_values: Some(1), max_size: Some(8), added: 503, mode: Ignored)
+  // Storage: HumanodeFeeParams EvmFeeMultiplier (r:1 w:0)
+  // Proof: HumanodeFeeParams EvmFeeMultiplier (max_values: Some(1), max_size: Some(16), added: 511, mode: Ignored)
+  // Storage: EVM AccountCodes (r:2 w:0)
+  // Proof Skipped: EVM AccountCodes (max_values: None, max_size: None, mode: Ignored)
+  // Storage: System Digest (r:1 w:0)
+  // Proof Skipped: System Digest (max_values: Some(1), max_size: None, mode: Ignored)
+  // Storage: Ethereum Pending (r:1 w:1)
+  // Proof Skipped: Ethereum Pending (max_values: Some(1), max_size: None, mode: Ignored)
   fn swap_keep_alive() -> Weight {
     // Proof Size summary in bytes:
-    //  Measured:  `995`
-    //  Estimated: `0`
-    // Minimum execution time: 71_000_000 picoseconds.
-    Weight::from_parts(71_000_000, 0)
-      .saturating_add(T::DbWeight::get().reads(10))
+    //  Measured:  `1089`
+    //  Estimated: `990`
+    // Minimum execution time: 151_876_000 picoseconds.
+    Weight::from_parts(202_583_000, 0)
+      .saturating_add(T::DbWeight::get().reads(11))
       .saturating_add(T::DbWeight::get().writes(5))
   }
 }

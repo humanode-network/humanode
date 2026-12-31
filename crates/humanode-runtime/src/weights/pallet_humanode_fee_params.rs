@@ -11,20 +11,24 @@ use sp_std::marker::PhantomData;
 /// Weight functions for `pallet_humanode_fee_params`.
 pub struct WeightInfo<T>(PhantomData<T>);
 impl<T: frame_system::Config> pallet_humanode_fee_params::WeightInfo for WeightInfo<T> {
+  // Storage: HumanodeFeeParams NativeFeeMultiplier (r:0 w:1)
+  // Proof: HumanodeFeeParams NativeFeeMultiplier (max_values: Some(1), max_size: Some(16), added: 511, mode: Ignored)
   fn set_native_fee_multiplier() -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `0`
     //  Estimated: `0`
-    // Minimum execution time: 9_000_000 picoseconds.
-    Weight::from_parts(9_000_000, 0)
+    // Minimum execution time: 9_989_000 picoseconds.
+    Weight::from_parts(14_507_000, 0)
       .saturating_add(T::DbWeight::get().writes(1))
   }
+  // Storage: HumanodeFeeParams EvmFeeMultiplier (r:0 w:1)
+  // Proof: HumanodeFeeParams EvmFeeMultiplier (max_values: Some(1), max_size: Some(16), added: 511, mode: Ignored)
   fn set_evm_fee_multiplier() -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `0`
     //  Estimated: `0`
-    // Minimum execution time: 9_000_000 picoseconds.
-    Weight::from_parts(9_000_000, 0)
+    // Minimum execution time: 9_167_000 picoseconds.
+    Weight::from_parts(16_290_000, 0)
       .saturating_add(T::DbWeight::get().writes(1))
   }
 }

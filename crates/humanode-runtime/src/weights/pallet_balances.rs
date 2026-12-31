@@ -11,77 +11,95 @@ use sp_std::marker::PhantomData;
 /// Weight functions for `pallet_balances`.
 pub struct WeightInfo<T>(PhantomData<T>);
 impl<T: frame_system::Config> pallet_balances::WeightInfo for WeightInfo<T> {
+  // Storage: System Account (r:2 w:2)
+  // Proof: System Account (max_values: None, max_size: Some(128), added: 2603, mode: Ignored)
   fn transfer_allow_death() -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `103`
-    //  Estimated: `0`
-    // Minimum execution time: 37_000_000 picoseconds.
-    Weight::from_parts(37_000_000, 0)
+    //  Estimated: `990`
+    // Minimum execution time: 64_983_000 picoseconds.
+    Weight::from_parts(111_790_000, 0)
       .saturating_add(T::DbWeight::get().reads(2))
       .saturating_add(T::DbWeight::get().writes(2))
   }
+  // Storage: System Account (r:1 w:1)
+  // Proof: System Account (max_values: None, max_size: Some(128), added: 2603, mode: Ignored)
   fn transfer_keep_alive() -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `0`
-    //  Estimated: `0`
-    // Minimum execution time: 20_000_000 picoseconds.
-    Weight::from_parts(20_000_000, 0)
+    //  Estimated: `990`
+    // Minimum execution time: 36_981_000 picoseconds.
+    Weight::from_parts(62_868_000, 0)
       .saturating_add(T::DbWeight::get().reads(1))
       .saturating_add(T::DbWeight::get().writes(1))
   }
+  // Storage: System Account (r:1 w:1)
+  // Proof: System Account (max_values: None, max_size: Some(128), added: 2603, mode: Ignored)
   fn force_set_balance_creating() -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `103`
-    //  Estimated: `0`
-    // Minimum execution time: 9_000_000 picoseconds.
-    Weight::from_parts(9_000_000, 0)
+    //  Estimated: `990`
+    // Minimum execution time: 18_214_000 picoseconds.
+    Weight::from_parts(28_354_000, 0)
       .saturating_add(T::DbWeight::get().reads(1))
       .saturating_add(T::DbWeight::get().writes(1))
   }
+  // Storage: System Account (r:1 w:1)
+  // Proof: System Account (max_values: None, max_size: Some(128), added: 2603, mode: Ignored)
   fn force_set_balance_killing() -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `103`
-    //  Estimated: `0`
-    // Minimum execution time: 12_000_000 picoseconds.
-    Weight::from_parts(12_000_000, 0)
+    //  Estimated: `990`
+    // Minimum execution time: 24_005_000 picoseconds.
+    Weight::from_parts(40_647_000, 0)
       .saturating_add(T::DbWeight::get().reads(1))
       .saturating_add(T::DbWeight::get().writes(1))
   }
+  // Storage: System Account (r:3 w:3)
+  // Proof: System Account (max_values: None, max_size: Some(128), added: 2603, mode: Ignored)
   fn force_transfer() -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `242`
-    //  Estimated: `0`
-    // Minimum execution time: 38_000_000 picoseconds.
-    Weight::from_parts(38_000_000, 0)
+    //  Estimated: `990`
+    // Minimum execution time: 65_432_000 picoseconds.
+    Weight::from_parts(95_610_000, 0)
       .saturating_add(T::DbWeight::get().reads(3))
       .saturating_add(T::DbWeight::get().writes(3))
   }
+  // Storage: System Account (r:1 w:1)
+  // Proof: System Account (max_values: None, max_size: Some(128), added: 2603, mode: Ignored)
   fn transfer_all() -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `0`
-    //  Estimated: `0`
-    // Minimum execution time: 24_000_000 picoseconds.
-    Weight::from_parts(24_000_000, 0)
+    //  Estimated: `990`
+    // Minimum execution time: 44_565_000 picoseconds.
+    Weight::from_parts(65_014_000, 0)
       .saturating_add(T::DbWeight::get().reads(1))
       .saturating_add(T::DbWeight::get().writes(1))
   }
+  // Storage: System Account (r:1 w:1)
+  // Proof: System Account (max_values: None, max_size: Some(128), added: 2603, mode: Ignored)
   fn force_unreserve() -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `103`
-    //  Estimated: `0`
-    // Minimum execution time: 11_000_000 picoseconds.
-    Weight::from_parts(11_000_000, 0)
+    //  Estimated: `990`
+    // Minimum execution time: 20_680_000 picoseconds.
+    Weight::from_parts(32_321_000, 0)
       .saturating_add(T::DbWeight::get().reads(1))
       .saturating_add(T::DbWeight::get().writes(1))
   }
+  // Storage: System Account (r:999 w:999)
+  // Proof: System Account (max_values: None, max_size: Some(128), added: 2603, mode: Ignored)
   /// The range of component `u` is `[1, 1000]`.
-  fn upgrade_accounts(_u: u32, ) -> Weight {
+  fn upgrade_accounts(u: u32, ) -> Weight {
     // Proof Size summary in bytes:
-    //  Measured:  `0 + u * (135 ±0)`
-    //  Estimated: `0`
-    // Minimum execution time: 10_000_000 picoseconds.
-    Weight::from_parts(7_975_000_000, 0)
-      .saturating_add(T::DbWeight::get().reads(1000))
-      .saturating_add(T::DbWeight::get().writes(1000))
+    //  Measured:  `0 + u * (136 ±0)`
+    //  Estimated: `990`
+    // Minimum execution time: 20_189_000 picoseconds.
+    Weight::from_parts(26_541_000, 0)
+      // Standard Error: 14_021
+      .saturating_add(Weight::from_parts(24_841_450, 0).saturating_mul(u.into()))
+      .saturating_add(T::DbWeight::get().reads((1_u64).saturating_mul(u.into())))
+      .saturating_add(T::DbWeight::get().writes((1_u64).saturating_mul(u.into())))
   }
 }

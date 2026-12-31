@@ -11,12 +11,16 @@ use sp_std::marker::PhantomData;
 /// Weight functions for `pallet_timestamp`.
 pub struct WeightInfo<T>(PhantomData<T>);
 impl<T: frame_system::Config> pallet_timestamp::WeightInfo for WeightInfo<T> {
+  // Storage: Timestamp Now (r:1 w:1)
+  // Proof: Timestamp Now (max_values: Some(1), max_size: Some(8), added: 503, mode: Ignored)
+  // Storage: Babe CurrentSlot (r:1 w:0)
+  // Proof: Babe CurrentSlot (max_values: Some(1), max_size: Some(8), added: 503, mode: Ignored)
   fn set() -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `311`
-    //  Estimated: `0`
-    // Minimum execution time: 9_000_000 picoseconds.
-    Weight::from_parts(9_000_000, 0)
+    //  Estimated: `990`
+    // Minimum execution time: 16_521_000 picoseconds.
+    Weight::from_parts(26_220_000, 0)
       .saturating_add(T::DbWeight::get().reads(2))
       .saturating_add(T::DbWeight::get().writes(1))
   }
@@ -24,7 +28,7 @@ impl<T: frame_system::Config> pallet_timestamp::WeightInfo for WeightInfo<T> {
     // Proof Size summary in bytes:
     //  Measured:  `94`
     //  Estimated: `0`
-    // Minimum execution time: 4_000_000 picoseconds.
-    Weight::from_parts(4_000_000, 0)
+    // Minimum execution time: 7_664_000 picoseconds.
+    Weight::from_parts(10_891_000, 0)
   }
 }

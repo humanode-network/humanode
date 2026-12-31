@@ -11,29 +11,35 @@ use sp_std::marker::PhantomData;
 /// Weight functions for `pallet_sudo`.
 pub struct WeightInfo<T>(PhantomData<T>);
 impl<T: frame_system::Config> pallet_sudo::WeightInfo for WeightInfo<T> {
+  // Storage: Sudo Key (r:1 w:1)
+  // Proof: Sudo Key (max_values: Some(1), max_size: Some(32), added: 527, mode: Ignored)
   fn set_key() -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `132`
-    //  Estimated: `0`
-    // Minimum execution time: 9_000_000 picoseconds.
-    Weight::from_parts(9_000_000, 0)
+    //  Estimated: `990`
+    // Minimum execution time: 20_608_000 picoseconds.
+    Weight::from_parts(30_768_000, 0)
       .saturating_add(T::DbWeight::get().reads(1))
       .saturating_add(T::DbWeight::get().writes(1))
   }
+  // Storage: Sudo Key (r:1 w:0)
+  // Proof: Sudo Key (max_values: Some(1), max_size: Some(32), added: 527, mode: Ignored)
   fn sudo() -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `132`
-    //  Estimated: `0`
-    // Minimum execution time: 10_000_000 picoseconds.
-    Weight::from_parts(10_000_000, 0)
+    //  Estimated: `990`
+    // Minimum execution time: 19_316_000 picoseconds.
+    Weight::from_parts(30_497_000, 0)
       .saturating_add(T::DbWeight::get().reads(1))
   }
+  // Storage: Sudo Key (r:1 w:0)
+  // Proof: Sudo Key (max_values: Some(1), max_size: Some(32), added: 527, mode: Ignored)
   fn sudo_as() -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `132`
-    //  Estimated: `0`
-    // Minimum execution time: 10_000_000 picoseconds.
-    Weight::from_parts(10_000_000, 0)
+    //  Estimated: `990`
+    // Minimum execution time: 21_060_000 picoseconds.
+    Weight::from_parts(30_618_000, 0)
       .saturating_add(T::DbWeight::get().reads(1))
   }
 }

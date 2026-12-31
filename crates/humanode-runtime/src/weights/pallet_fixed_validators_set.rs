@@ -11,12 +11,14 @@ use sp_std::marker::PhantomData;
 /// Weight functions for `pallet_fixed_validators_set`.
 pub struct WeightInfo<T>(PhantomData<T>);
 impl<T: frame_system::Config> pallet_fixed_validators_set::WeightInfo for WeightInfo<T> {
+  // Storage: FixedValidatorsSet Validators (r:0 w:1)
+  // Proof: FixedValidatorsSet Validators (max_values: Some(1), max_size: Some(98306), added: 98801, mode: Ignored)
   fn update_set() -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `0`
     //  Estimated: `0`
-    // Minimum execution time: 33_000_000 picoseconds.
-    Weight::from_parts(33_000_000, 0)
+    // Minimum execution time: 123_934_000 picoseconds.
+    Weight::from_parts(158_980_000, 0)
       .saturating_add(T::DbWeight::get().writes(1))
   }
 }

@@ -12,85 +12,107 @@ use sp_std::marker::PhantomData;
 pub struct WeightInfo<T>(PhantomData<T>);
 impl<T: frame_system::Config> pallet_multisig::WeightInfo for WeightInfo<T> {
   /// The range of component `z` is `[0, 10000]`.
-  fn as_multi_threshold_1(_z: u32, ) -> Weight {
+  fn as_multi_threshold_1(z: u32, ) -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `0`
     //  Estimated: `0`
-    // Minimum execution time: 9_000_000 picoseconds.
-    Weight::from_parts(9_000_000, 0)
+    // Minimum execution time: 23_174_000 picoseconds.
+    Weight::from_parts(43_836_661, 0)
+      // Standard Error: 11
+      .saturating_add(Weight::from_parts(178, 0).saturating_mul(z.into()))
   }
+  // Storage: Multisig Multisigs (r:1 w:1)
+  // Proof: Multisig Multisigs (max_values: None, max_size: Some(4242), added: 6717, mode: Ignored)
   /// The range of component `s` is `[2, 128]`.
   /// The range of component `z` is `[0, 10000]`.
   fn as_multi_create(s: u32, z: u32, ) -> Weight {
     // Proof Size summary in bytes:
-    //  Measured:  `138 + s * (3 ±0)`
-    //  Estimated: `0`
-    // Minimum execution time: 27_000_000 picoseconds.
-    Weight::from_parts(22_936_507, 0)
-      // Standard Error: 0
-      .saturating_add(Weight::from_parts(31_746, 0).saturating_mul(s.into()))
-      // Standard Error: 0
-      .saturating_add(Weight::from_parts(700, 0).saturating_mul(z.into()))
+    //  Measured:  `244 + s * (2 ±0)`
+    //  Estimated: `990`
+    // Minimum execution time: 54_833_000 picoseconds.
+    Weight::from_parts(64_052_459, 0)
+      // Standard Error: 2_197
+      .saturating_add(Weight::from_parts(307_762, 0).saturating_mul(s.into()))
+      // Standard Error: 27
+      .saturating_add(Weight::from_parts(2_399, 0).saturating_mul(z.into()))
       .saturating_add(T::DbWeight::get().reads(1))
       .saturating_add(T::DbWeight::get().writes(1))
   }
+  // Storage: Multisig Multisigs (r:1 w:1)
+  // Proof: Multisig Multisigs (max_values: None, max_size: Some(4242), added: 6717, mode: Ignored)
   /// The range of component `s` is `[3, 128]`.
   /// The range of component `z` is `[0, 10000]`.
   fn as_multi_approve(s: u32, z: u32, ) -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `248`
-    //  Estimated: `0`
-    // Minimum execution time: 17_000_000 picoseconds.
-    Weight::from_parts(13_416_000, 0)
-      // Standard Error: 6_928
-      .saturating_add(Weight::from_parts(28_000, 0).saturating_mul(s.into()))
-      // Standard Error: 86
-      .saturating_add(Weight::from_parts(1_050, 0).saturating_mul(z.into()))
+    //  Estimated: `990`
+    // Minimum execution time: 41_327_000 picoseconds.
+    Weight::from_parts(37_570_925, 0)
+      // Standard Error: 1_975
+      .saturating_add(Weight::from_parts(338_015, 0).saturating_mul(s.into()))
+      // Standard Error: 24
+      .saturating_add(Weight::from_parts(2_662, 0).saturating_mul(z.into()))
       .saturating_add(T::DbWeight::get().reads(1))
       .saturating_add(T::DbWeight::get().writes(1))
   }
+  // Storage: Multisig Multisigs (r:1 w:1)
+  // Proof: Multisig Multisigs (max_values: None, max_size: Some(4242), added: 6717, mode: Ignored)
+  // Storage: System Account (r:1 w:1)
+  // Proof: System Account (max_values: None, max_size: Some(128), added: 2603, mode: Ignored)
   /// The range of component `s` is `[2, 128]`.
   /// The range of component `z` is `[0, 10000]`.
   fn as_multi_complete(s: u32, z: u32, ) -> Weight {
     // Proof Size summary in bytes:
-    //  Measured:  `281 + s * (34 ±0)`
-    //  Estimated: `0`
-    // Minimum execution time: 29_000_000 picoseconds.
-    Weight::from_parts(19_857_142, 0)
-      // Standard Error: 27_492
-      .saturating_add(Weight::from_parts(71_428, 0).saturating_mul(s.into()))
-      // Standard Error: 346
-      .saturating_add(Weight::from_parts(1_200, 0).saturating_mul(z.into()))
+    //  Measured:  `368 + s * (34 ±0)`
+    //  Estimated: `990`
+    // Minimum execution time: 57_498_000 picoseconds.
+    Weight::from_parts(74_424_627, 0)
+      // Standard Error: 2_611
+      .saturating_add(Weight::from_parts(399_882, 0).saturating_mul(s.into()))
+      // Standard Error: 33
+      .saturating_add(Weight::from_parts(2_214, 0).saturating_mul(z.into()))
       .saturating_add(T::DbWeight::get().reads(2))
       .saturating_add(T::DbWeight::get().writes(2))
   }
+  // Storage: Multisig Multisigs (r:1 w:1)
+  // Proof: Multisig Multisigs (max_values: None, max_size: Some(4242), added: 6717, mode: Ignored)
   /// The range of component `s` is `[2, 128]`.
-  fn approve_as_multi_create(_s: u32, ) -> Weight {
+  fn approve_as_multi_create(s: u32, ) -> Weight {
     // Proof Size summary in bytes:
-    //  Measured:  `138 + s * (3 ±0)`
-    //  Estimated: `0`
-    // Minimum execution time: 19_000_000 picoseconds.
-    Weight::from_parts(24_000_000, 0)
+    //  Measured:  `244 + s * (2 ±0)`
+    //  Estimated: `990`
+    // Minimum execution time: 36_730_000 picoseconds.
+    Weight::from_parts(63_887_256, 0)
+      // Standard Error: 2_552
+      .saturating_add(Weight::from_parts(335_533, 0).saturating_mul(s.into()))
       .saturating_add(T::DbWeight::get().reads(1))
       .saturating_add(T::DbWeight::get().writes(1))
   }
+  // Storage: Multisig Multisigs (r:1 w:1)
+  // Proof: Multisig Multisigs (max_values: None, max_size: Some(4242), added: 6717, mode: Ignored)
   /// The range of component `s` is `[2, 128]`.
-  fn approve_as_multi_approve(_s: u32, ) -> Weight {
+  fn approve_as_multi_approve(s: u32, ) -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `248`
-    //  Estimated: `0`
-    // Minimum execution time: 12_000_000 picoseconds.
-    Weight::from_parts(17_000_000, 0)
+    //  Estimated: `990`
+    // Minimum execution time: 24_876_000 picoseconds.
+    Weight::from_parts(43_667_639, 0)
+      // Standard Error: 1_986
+      .saturating_add(Weight::from_parts(309_874, 0).saturating_mul(s.into()))
       .saturating_add(T::DbWeight::get().reads(1))
       .saturating_add(T::DbWeight::get().writes(1))
   }
+  // Storage: Multisig Multisigs (r:1 w:1)
+  // Proof: Multisig Multisigs (max_values: None, max_size: Some(4242), added: 6717, mode: Ignored)
   /// The range of component `s` is `[2, 128]`.
-  fn cancel_as_multi(_s: u32, ) -> Weight {
+  fn cancel_as_multi(s: u32, ) -> Weight {
     // Proof Size summary in bytes:
-    //  Measured:  `345 + s * (2 ±0)`
-    //  Estimated: `0`
-    // Minimum execution time: 21_000_000 picoseconds.
-    Weight::from_parts(25_000_000, 0)
+    //  Measured:  `436 + s * (2 ±0)`
+    //  Estimated: `990`
+    // Minimum execution time: 38_193_000 picoseconds.
+    Weight::from_parts(60_515_024, 0)
+      // Standard Error: 2_285
+      .saturating_add(Weight::from_parts(360_731, 0).saturating_mul(s.into()))
       .saturating_add(T::DbWeight::get().reads(1))
       .saturating_add(T::DbWeight::get().writes(1))
   }

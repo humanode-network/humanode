@@ -11,21 +11,45 @@ use sp_std::marker::PhantomData;
 /// Weight functions for `pallet_vesting`.
 pub struct WeightInfo<T>(PhantomData<T>);
 impl<T: frame_system::Config> pallet_vesting::WeightInfo for WeightInfo<T> {
+  // Storage: Vesting Schedules (r:1 w:1)
+  // Proof: Vesting Schedules (max_values: None, max_size: Some(297), added: 2772, mode: Ignored)
+  // Storage: ChainStartMoment ChainStart (r:1 w:0)
+  // Proof: ChainStartMoment ChainStart (max_values: Some(1), max_size: Some(8), added: 503, mode: Ignored)
+  // Storage: Timestamp Now (r:1 w:0)
+  // Proof: Timestamp Now (max_values: Some(1), max_size: Some(8), added: 503, mode: Ignored)
+  // Storage: Balances Locks (r:1 w:1)
+  // Proof: Balances Locks (max_values: None, max_size: Some(1299), added: 3774, mode: Ignored)
+  // Storage: Balances Freezes (r:1 w:0)
+  // Proof: Balances Freezes (max_values: None, max_size: Some(49), added: 2524, mode: Ignored)
+  // Storage: System Account (r:1 w:1)
+  // Proof: System Account (max_values: None, max_size: Some(128), added: 2603, mode: Ignored)
   fn unlock() -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `488`
-    //  Estimated: `0`
-    // Minimum execution time: 29_000_000 picoseconds.
-    Weight::from_parts(29_000_000, 0)
+    //  Estimated: `990`
+    // Minimum execution time: 51_316_000 picoseconds.
+    Weight::from_parts(78_066_000, 0)
       .saturating_add(T::DbWeight::get().reads(6))
       .saturating_add(T::DbWeight::get().writes(3))
   }
+  // Storage: Vesting Schedules (r:1 w:1)
+  // Proof: Vesting Schedules (max_values: None, max_size: Some(297), added: 2772, mode: Ignored)
+  // Storage: ChainStartMoment ChainStart (r:1 w:0)
+  // Proof: ChainStartMoment ChainStart (max_values: Some(1), max_size: Some(8), added: 503, mode: Ignored)
+  // Storage: Timestamp Now (r:1 w:0)
+  // Proof: Timestamp Now (max_values: Some(1), max_size: Some(8), added: 503, mode: Ignored)
+  // Storage: Balances Locks (r:1 w:1)
+  // Proof: Balances Locks (max_values: None, max_size: Some(1299), added: 3774, mode: Ignored)
+  // Storage: Balances Freezes (r:1 w:0)
+  // Proof: Balances Freezes (max_values: None, max_size: Some(49), added: 2524, mode: Ignored)
+  // Storage: System Account (r:1 w:1)
+  // Proof: System Account (max_values: None, max_size: Some(128), added: 2603, mode: Ignored)
   fn update_schedule() -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `488`
-    //  Estimated: `0`
-    // Minimum execution time: 30_000_000 picoseconds.
-    Weight::from_parts(30_000_000, 0)
+    //  Estimated: `990`
+    // Minimum execution time: 56_277_000 picoseconds.
+    Weight::from_parts(88_077_000, 0)
       .saturating_add(T::DbWeight::get().reads(6))
       .saturating_add(T::DbWeight::get().writes(3))
   }

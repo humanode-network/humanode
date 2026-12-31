@@ -93,7 +93,7 @@ pub mod fees {
     ///
     /// We compute the fee to weight multiplier based on the weight of the `balances.transfer` call,
     /// and try to fit the fee such that a single transfer call costs ~1 HMND.
-    pub const WEIGHT_TO_FEE_BASELINE: Balance = 3_850_000_000;
+    pub const WEIGHT_TO_FEE_BASELINE: Balance = 3_317_000_000;
 
     /// The multiplier to get the fee from length.
     pub const LENGTH_TO_FEE_BASELINE: Balance = 1;
