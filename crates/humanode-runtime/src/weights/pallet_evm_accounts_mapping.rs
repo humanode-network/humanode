@@ -11,12 +11,20 @@ use sp_std::marker::PhantomData;
 /// Weight functions for `pallet_evm_accounts_mapping`.
 pub struct WeightInfo<T>(PhantomData<T>);
 impl<T: frame_system::Config> pallet_evm_accounts_mapping::WeightInfo for WeightInfo<T> {
+  // Storage: EvmAccountsMapping EthereumAddresses (r:1 w:1)
+  // Proof: EvmAccountsMapping EthereumAddresses (max_values: None, max_size: Some(60), added: 2535, mode: Ignored)
+  // Storage: EvmAccountsMapping Accounts (r:1 w:1)
+  // Proof: EvmAccountsMapping Accounts (max_values: None, max_size: Some(60), added: 2535, mode: Ignored)
+  // Storage: EthereumChainId ChainId (r:1 w:0)
+  // Proof: EthereumChainId ChainId (max_values: Some(1), max_size: Some(8), added: 503, mode: Ignored)
+  // Storage: System BlockHash (r:1 w:0)
+  // Proof: System BlockHash (max_values: None, max_size: Some(44), added: 2519, mode: Ignored)
   fn claim_account() -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `132`
-    //  Estimated: `0`
-    // Minimum execution time: 54_000_000 picoseconds.
-    Weight::from_parts(54_000_000, 0)
+    //  Estimated: `990`
+    // Minimum execution time: 140_706_000 picoseconds.
+    Weight::from_parts(212_341_000, 0)
       .saturating_add(T::DbWeight::get().reads(4))
       .saturating_add(T::DbWeight::get().writes(2))
   }

@@ -11,23 +11,33 @@ use sp_std::marker::PhantomData;
 /// Weight functions for `pallet_humanode_session`.
 pub struct WeightInfo<T>(PhantomData<T>);
 impl<T: frame_system::Config> pallet_humanode_session::WeightInfo for WeightInfo<T> {
+  // Storage: Bootnodes Bootnodes (r:1 w:0)
+  // Proof: Bootnodes Bootnodes (max_values: Some(1), max_size: Some(513), added: 1008, mode: Ignored)
+  // Storage: HumanodeSession BannedAccounts (r:1 w:1)
+  // Proof: HumanodeSession BannedAccounts (max_values: Some(1), max_size: Some(98306), added: 98801, mode: Ignored)
   /// The range of component `b` is `[0, 3071]`.
-  fn ban(_b: u32, ) -> Weight {
+  fn ban(b: u32, ) -> Weight {
     // Proof Size summary in bytes:
-    //  Measured:  `266 + b * (32 ±0)`
-    //  Estimated: `0`
-    // Minimum execution time: 10_000_000 picoseconds.
-    Weight::from_parts(116_000_000, 0)
+    //  Measured:  `273 + b * (32 ±0)`
+    //  Estimated: `990`
+    // Minimum execution time: 18_995_000 picoseconds.
+    Weight::from_parts(27_704_344, 0)
+      // Standard Error: 145
+      .saturating_add(Weight::from_parts(98_437, 0).saturating_mul(b.into()))
       .saturating_add(T::DbWeight::get().reads(2))
       .saturating_add(T::DbWeight::get().writes(1))
   }
+  // Storage: HumanodeSession BannedAccounts (r:1 w:1)
+  // Proof: HumanodeSession BannedAccounts (max_values: Some(1), max_size: Some(98306), added: 98801, mode: Ignored)
   /// The range of component `b` is `[1, 3072]`.
-  fn unban(_b: u32, ) -> Weight {
+  fn unban(b: u32, ) -> Weight {
     // Proof Size summary in bytes:
-    //  Measured:  `204 + b * (32 ±0)`
-    //  Estimated: `0`
-    // Minimum execution time: 8_000_000 picoseconds.
-    Weight::from_parts(90_000_000, 0)
+    //  Measured:  `209 + b * (32 ±0)`
+    //  Estimated: `990`
+    // Minimum execution time: 14_567_000 picoseconds.
+    Weight::from_parts(22_077_015, 0)
+      // Standard Error: 148
+      .saturating_add(Weight::from_parts(100_567, 0).saturating_mul(b.into()))
       .saturating_add(T::DbWeight::get().reads(1))
       .saturating_add(T::DbWeight::get().writes(1))
   }

@@ -9,6 +9,7 @@ use frame_support::{
     assert_ok,
     traits::{Currency, GetStorageVersion, OnRuntimeUpgrade, StorageVersion},
 };
+use pallet_evm::GasWeightMapping as _;
 use sp_runtime::FixedPointNumber;
 
 use super::*;
@@ -262,6 +263,21 @@ fn evm_gas_price() {
 /// charge (~2 HMND, [`constants::evm_fees::FEE_PER_GAS_BASELINE`] scaled by the default EVM fee
 /// multiplier): Ethereum transactions do not pay their fees through the transaction payment,
 /// so this value is what substrate-side tooling would display, not what is charged.
+///
+/// The estimate has no target of its own: it is the gas of the transaction mapped to weight and
+/// priced via [`constants::fees::WEIGHT_TO_FEE_BASELINE`], so it moves whenever the baseline is
+/// fitted to the new weights of the native transfer. The test asserts this relation and not
+/// a particular amount.
+///
+/// The alternatives we considered to leaving the estimate as it falls out:
+///
+/// - answering the fee queries for the Ethereum transactions with the gas-based fee, which would
+///   make the estimate match the charge;
+/// - failing the fee queries for the Ethereum transactions with an error that says this is not
+///   the way to estimate their fee.
+///
+/// Both are custom logic that Frontier does not have, as it leaves the fee estimation of
+/// the Ethereum transactions to the Ethereum RPC.
 #[test]
 fn simple_evm_transaction_via_query_call_info() {
     // Build the state from the config.
@@ -298,12 +314,14 @@ fn simple_evm_transaction_via_query_call_info() {
             }),
         });
 
-        // The weight-derived fee estimate: ~2 HMND (21000 gas mapped to weight and priced
-        // via `WEIGHT_TO_FEE_BASELINE`). This is not what an EVM transaction actually pays.
-        let expected_fee = 2 * ONE_BALANCE_UNIT;
+        // The weight-derived fee estimate: 21000 gas mapped to weight and priced
+        // via `WEIGHT_TO_FEE_BASELINE`. This is not what an EVM transaction actually pays.
+        let weight = <Runtime as pallet_evm::Config>::GasWeightMapping::gas_to_weight(21000, false);
+        let expected_fee =
+            Balance::from(weight.ref_time()) * constants::fees::WEIGHT_TO_FEE_BASELINE;
 
         // The tolerance within which the actual fee is allowed to be around the expected fee.
-        let epsilon = expected_fee / 10;
+        let epsilon = expected_fee / 200;
 
         assert_fee(call, 0, expected_fee, epsilon);
     })

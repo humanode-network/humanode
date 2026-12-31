@@ -12,41 +12,47 @@ use sp_std::marker::PhantomData;
 pub struct WeightInfo<T>(PhantomData<T>);
 impl<T: frame_system::Config> pallet_utility::WeightInfo for WeightInfo<T> {
   /// The range of component `c` is `[0, 1000]`.
-  fn batch(_c: u32, ) -> Weight {
+  fn batch(c: u32, ) -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `0`
     //  Estimated: `0`
-    // Minimum execution time: 4_000_000 picoseconds.
-    Weight::from_parts(1_827_000_000, 0)
+    // Minimum execution time: 9_257_000 picoseconds.
+    Weight::from_parts(4_726_623, 0)
+      // Standard Error: 5_176
+      .saturating_add(Weight::from_parts(5_074_387, 0).saturating_mul(c.into()))
   }
   fn as_derivative() -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `0`
     //  Estimated: `0`
-    // Minimum execution time: 3_000_000 picoseconds.
-    Weight::from_parts(3_000_000, 0)
+    // Minimum execution time: 6_192_000 picoseconds.
+    Weight::from_parts(8_085_000, 0)
   }
   /// The range of component `c` is `[0, 1000]`.
-  fn batch_all(_c: u32, ) -> Weight {
+  fn batch_all(c: u32, ) -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `0`
     //  Estimated: `0`
-    // Minimum execution time: 3_000_000 picoseconds.
-    Weight::from_parts(1_949_000_000, 0)
+    // Minimum execution time: 8_586_000 picoseconds.
+    Weight::from_parts(3_729_965, 0)
+      // Standard Error: 5_354
+      .saturating_add(Weight::from_parts(5_169_836, 0).saturating_mul(c.into()))
   }
   fn dispatch_as() -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `0`
     //  Estimated: `0`
-    // Minimum execution time: 5_000_000 picoseconds.
-    Weight::from_parts(5_000_000, 0)
+    // Minimum execution time: 12_252_000 picoseconds.
+    Weight::from_parts(20_659_000, 0)
   }
   /// The range of component `c` is `[0, 1000]`.
-  fn force_batch(_c: u32, ) -> Weight {
+  fn force_batch(c: u32, ) -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `0`
     //  Estimated: `0`
-    // Minimum execution time: 4_000_000 picoseconds.
-    Weight::from_parts(1_798_000_000, 0)
+    // Minimum execution time: 9_387_000 picoseconds.
+    Weight::from_parts(18_567_149, 0)
+      // Standard Error: 5_284
+      .saturating_add(Weight::from_parts(5_096_627, 0).saturating_mul(c.into()))
   }
 }

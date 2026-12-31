@@ -11,37 +11,57 @@ use sp_std::marker::PhantomData;
 /// Weight functions for `pallet_bioauth`.
 pub struct WeightInfo<T>(PhantomData<T>);
 impl<T: frame_system::Config> pallet_bioauth::WeightInfo for WeightInfo<T> {
+  // Storage: Bioauth RobonodePublicKey (r:1 w:0)
+  // Proof: Bioauth RobonodePublicKey (max_values: Some(1), max_size: Some(32), added: 527, mode: Ignored)
+  // Storage: Bioauth ConsumedAuthTicketNonces (r:1 w:1)
+  // Proof: Bioauth ConsumedAuthTicketNonces (max_values: Some(1), max_size: Some(4294967295), added: 494, mode: Ignored)
+  // Storage: Bioauth ActiveAuthentications (r:1 w:1)
+  // Proof: Bioauth ActiveAuthentications (max_values: Some(1), max_size: Some(122882), added: 123377, mode: Ignored)
+  // Storage: Timestamp Now (r:1 w:0)
+  // Proof: Timestamp Now (max_values: Some(1), max_size: Some(8), added: 503, mode: Ignored)
   /// The range of component `a` is `[0, 3071]`.
-  /// The range of component `n` is `[0, 30719999]`.
+  /// The range of component `n` is `[0, 100000]`.
   fn authenticate(a: u32, n: u32, ) -> Weight {
     // Proof Size summary in bytes:
-    //  Measured:  `183 + a * (40 ±0) + n * (19 ±0)`
-    //  Estimated: `0`
-    // Minimum execution time: 123_000_000 picoseconds.
-    Weight::from_parts(123_000_000, 0)
-      // Standard Error: 96_713_286
-      .saturating_add(Weight::from_parts(27_114_099, 0).saturating_mul(a.into()))
-      // Standard Error: 9_668
-      .saturating_add(Weight::from_parts(122_564, 0).saturating_mul(n.into()))
+    //  Measured:  `199 + a * (40 ±0) + n * (19 ±0)`
+    //  Estimated: `990`
+    // Minimum execution time: 423_699_000 picoseconds.
+    Weight::from_parts(18_865_557, 0)
+      // Standard Error: 4_481
+      .saturating_add(Weight::from_parts(118_289, 0).saturating_mul(a.into()))
+      // Standard Error: 137
+      .saturating_add(Weight::from_parts(151_758, 0).saturating_mul(n.into()))
       .saturating_add(T::DbWeight::get().reads(4))
       .saturating_add(T::DbWeight::get().writes(2))
   }
+  // Storage: Bioauth RobonodePublicKey (r:0 w:1)
+  // Proof: Bioauth RobonodePublicKey (max_values: Some(1), max_size: Some(32), added: 527, mode: Ignored)
+  // Storage: Bioauth ActiveAuthentications (r:0 w:1)
+  // Proof: Bioauth ActiveAuthentications (max_values: Some(1), max_size: Some(122882), added: 123377, mode: Ignored)
   /// The range of component `a` is `[0, 3072]`.
-  fn set_robonode_public_key(_a: u32, ) -> Weight {
+  fn set_robonode_public_key(a: u32, ) -> Weight {
     // Proof Size summary in bytes:
     //  Measured:  `0`
     //  Estimated: `0`
-    // Minimum execution time: 3_000_000 picoseconds.
-    Weight::from_parts(4_000_000, 0)
+    // Minimum execution time: 5_810_000 picoseconds.
+    Weight::from_parts(10_016_590, 0)
+      // Standard Error: 25
+      .saturating_add(Weight::from_parts(2_474, 0).saturating_mul(a.into()))
       .saturating_add(T::DbWeight::get().writes(2))
   }
+  // Storage: Timestamp Now (r:1 w:0)
+  // Proof: Timestamp Now (max_values: Some(1), max_size: Some(8), added: 503, mode: Ignored)
+  // Storage: Bioauth ActiveAuthentications (r:1 w:1)
+  // Proof: Bioauth ActiveAuthentications (max_values: Some(1), max_size: Some(122882), added: 123377, mode: Ignored)
   /// The range of component `a` is `[0, 3072]`.
-  fn on_initialize(_a: u32, ) -> Weight {
+  fn on_initialize(a: u32, ) -> Weight {
     // Proof Size summary in bytes:
-    //  Measured:  `141 + a * (40 ±0)`
-    //  Estimated: `0`
-    // Minimum execution time: 6_000_000 picoseconds.
-    Weight::from_parts(99_000_000, 0)
+    //  Measured:  `148 + a * (40 ±0)`
+    //  Estimated: `990`
+    // Minimum execution time: 11_301_000 picoseconds.
+    Weight::from_parts(30_620_612, 0)
+      // Standard Error: 140
+      .saturating_add(Weight::from_parts(116_911, 0).saturating_mul(a.into()))
       .saturating_add(T::DbWeight::get().reads(2))
       .saturating_add(T::DbWeight::get().writes(1))
   }
