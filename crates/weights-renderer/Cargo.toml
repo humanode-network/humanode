@@ -1,0 +1,11 @@
+[package]
+name = "weights-renderer"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+handlebars = { workspace = true }
+serde = { workspace = true, features = ["default", "derive"] }
+serde_json = { workspace = true, features = ["default"] }
+thiserror = { workspace = true }

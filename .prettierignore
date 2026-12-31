@@ -2,5 +2,6 @@
 /.pnp.*
 /.yarn/*
 
+/utils/weights/assets/data.hbs
 /utils/weights/assets/template.hbs
-/crates/humanode-runtime/assets/benchmark.json
+/crates/humanode-runtime/assets/weights.json

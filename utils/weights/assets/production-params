@@ -1,0 +1,7 @@
+# The benchmark parameters that differ from the defaults of the production mode for particular
+# pallets, one per line: the pallet, the parameter (steps, repeat or external-repeat), the value.
+
+# The setup of the pallet_im_online benchmark generates up to 1000 keys from mnemonics for every
+# sample, which takes far longer than the code it measures; with the default 20 external repeats
+# this single benchmark runs for more than a day.
+pallet_im_online external-repeat 1
