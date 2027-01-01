@@ -1152,7 +1152,11 @@ fn signed_ext_validate_works() {
             )
             .return_const(Some(eth(EthAddr::Existing)));
         let lock_under_vesting_ctx = MockVestingInterface::lock_under_vesting_context();
-        lock_under_vesting_ctx.expect().never();
+        lock_under_vesting_ctx
+            .expect()
+            .once()
+            .with(predicate::eq(42), predicate::eq(10), predicate::always())
+            .return_const(Ok(()));
 
         // Invoke the function under test.
         let normal = DispatchInfo {
@@ -1174,6 +1178,118 @@ fn signed_ext_validate_works() {
             ),
             ValidTransaction::default()
         ));
+
+        // Assert mock invocations.
+        recover_signer_ctx.checkpoint();
+        lock_under_vesting_ctx.checkpoint();
+    });
+}
+
+/// This test verifies that signed extension's `validate` properly fails when the claim is present
+/// but can not be processed, so that a free call that is bound to fail is not included.
+#[test]
+fn signed_ext_validate_fails_when_claim_processing_fails() {
+    new_test_ext().execute_with_ext(|_| {
+        // Check test preconditions.
+        assert!(<Claims<Test>>::contains_key(eth(EthAddr::Existing)));
+        assert_eq!(Balances::free_balance(42), 0);
+
+        // Set mock expectations.
+        let recover_signer_ctx = MockEthereumSignatureVerifier::recover_signer_context();
+        recover_signer_ctx
+            .expect()
+            .once()
+            .with(
+                predicate::eq(sig(1)),
+                predicate::eq(EthereumSignatureMessageParams {
+                    account_id: 42,
+                    ethereum_address: eth(EthAddr::Existing),
+                }),
+            )
+            .return_const(Some(eth(EthAddr::Existing)));
+        let lock_under_vesting_ctx = MockVestingInterface::lock_under_vesting_context();
+        lock_under_vesting_ctx
+            .expect()
+            .once()
+            .with(predicate::eq(42), predicate::eq(10), predicate::always())
+            .return_const(Err(DispatchError::Other("vesting interface failed")));
+
+        // Invoke the function under test.
+        let normal = DispatchInfo {
+            weight: Weight::from_parts(100, 0),
+            class: DispatchClass::Normal,
+            pays_fee: Pays::No,
+        };
+        let len = 0;
+        let ext = <CheckTokenClaim<Test>>::new();
+        assert_noop!(
+            ext.validate(
+                &42,
+                &mock::RuntimeCall::TokenClaims(Call::claim {
+                    ethereum_address: eth(EthAddr::Existing),
+                    ethereum_signature: sig(1),
+                }),
+                &normal,
+                len
+            ),
+            TransactionValidityError::Invalid(InvalidTransaction::Call)
+        );
+
+        // Assert mock invocations.
+        recover_signer_ctx.checkpoint();
+        lock_under_vesting_ctx.checkpoint();
+    });
+}
+
+/// This test verifies that signed extension's `pre_dispatch` properly fails when the claim is
+/// present but can not be processed, so that a free call that is bound to fail is not dispatched.
+#[test]
+fn signed_ext_pre_dispatch_fails_when_claim_processing_fails() {
+    new_test_ext().execute_with_ext(|_| {
+        // Check test preconditions.
+        assert!(<Claims<Test>>::contains_key(eth(EthAddr::Existing)));
+        assert_eq!(Balances::free_balance(42), 0);
+
+        // Set mock expectations.
+        let recover_signer_ctx = MockEthereumSignatureVerifier::recover_signer_context();
+        recover_signer_ctx
+            .expect()
+            .once()
+            .with(
+                predicate::eq(sig(1)),
+                predicate::eq(EthereumSignatureMessageParams {
+                    account_id: 42,
+                    ethereum_address: eth(EthAddr::Existing),
+                }),
+            )
+            .return_const(Some(eth(EthAddr::Existing)));
+        let lock_under_vesting_ctx = MockVestingInterface::lock_under_vesting_context();
+        lock_under_vesting_ctx
+            .expect()
+            .once()
+            .with(predicate::eq(42), predicate::eq(10), predicate::always())
+            .return_const(Err(DispatchError::Other("vesting interface failed")));
+
+        // Invoke the function under test.
+        let normal = DispatchInfo {
+            weight: Weight::from_parts(100, 0),
+            class: DispatchClass::Normal,
+            pays_fee: Pays::No,
+        };
+        let len = 0;
+        let ext = <CheckTokenClaim<Test>>::new();
+        assert_noop!(
+            ext.pre_dispatch(
+                &42,
+                &mock::RuntimeCall::TokenClaims(Call::claim {
+                    ethereum_address: eth(EthAddr::Existing),
+                    ethereum_signature: sig(1),
+                }),
+                &normal,
+                len
+            ),
+            TransactionValidityError::Invalid(InvalidTransaction::Call)
+        );
 
         // Assert mock invocations.
         recover_signer_ctx.checkpoint();

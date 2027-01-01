@@ -47,7 +47,7 @@ pub mod pallet {
         pallet_prelude::{ValueQuery, *},
         sp_runtime::traits::Saturating,
         sp_std::prelude::*,
-        storage::with_storage_layer,
+        storage::{with_storage_layer, with_transaction, TransactionOutcome},
         traits::{ExistenceRequirement, WithdrawReasons},
     };
     use frame_system::pallet_prelude::*;
@@ -218,6 +218,21 @@ pub mod pallet {
         FundsConsumerOverflow,
     }
 
+    /// The reasons for [`Pallet::do_claim`] to fail.
+    #[derive(Debug)]
+    pub(crate) enum DoClaimError {
+        /// The signature was invalid.
+        InvalidSignature,
+        /// No claim was found.
+        NoClaim,
+        /// Unable to withdraw the funds from the pot.
+        Withdraw(DispatchError),
+        /// Unable to lock the funds under vesting.
+        Vesting(DispatchError),
+        /// Unable to add a storage layer to make the claim at.
+        StorageLayer(DispatchError),
+    }
+
     #[pallet::call]
     impl<T: Config> Pallet<T> {
         /// Claim the tokens.
@@ -230,20 +245,13 @@ pub mod pallet {
         ) -> DispatchResult {
             let who = ensure_signed(origin)?;
 
-            let message_params = EthereumSignatureMessageParams {
-                account_id: who.clone(),
-                ethereum_address,
-            };
-
-            if !verify_ethereum_signature::<<T as Config>::EthereumSignatureVerifier>(
-                &ethereum_signature,
-                &message_params,
-                &ethereum_address,
-            ) {
-                return Err(Error::<T>::InvalidSignature.into());
-            }
-
-            Self::process_claim(who, ethereum_address)
+            Self::do_claim(who, ethereum_address, ethereum_signature).map_err(|error| match error {
+                DoClaimError::InvalidSignature => Error::<T>::InvalidSignature.into(),
+                DoClaimError::NoClaim => Error::<T>::NoClaim.into(),
+                DoClaimError::Withdraw(error)
+                | DoClaimError::Vesting(error)
+                | DoClaimError::StorageLayer(error) => error,
+            })
         }
 
         /// Add a new claim.
@@ -379,20 +387,40 @@ pub mod pallet {
     }
 
     impl<T: Config> Pallet<T> {
-        fn process_claim(who: T::AccountId, ethereum_address: EthereumAddress) -> DispatchResult {
-            with_storage_layer(move || {
+        /// Claim the tokens for the given account.
+        pub(crate) fn do_claim(
+            who: T::AccountId,
+            ethereum_address: EthereumAddress,
+            ethereum_signature: EcdsaSignature,
+        ) -> Result<(), DoClaimError> {
+            let message_params = EthereumSignatureMessageParams {
+                account_id: who.clone(),
+                ethereum_address,
+            };
+
+            if !verify_ethereum_signature::<<T as Config>::EthereumSignatureVerifier>(
+                &ethereum_signature,
+                &message_params,
+                &ethereum_address,
+            ) {
+                return Err(DoClaimError::InvalidSignature);
+            }
+
+            let process_claim = move || {
                 let ClaimInfo { balance, vesting } =
-                    <Claims<T>>::take(ethereum_address).ok_or(<Error<T>>::NoClaim)?;
+                    <Claims<T>>::take(ethereum_address).ok_or(DoClaimError::NoClaim)?;
 
                 let funds = <CurrencyOf<T>>::withdraw(
                     &T::PotAccountId::get(),
                     balance,
                     WithdrawReasons::TRANSFER,
                     ExistenceRequirement::KeepAlive,
-                )?;
+                )
+                .map_err(DoClaimError::Withdraw)?;
                 <CurrencyOf<T>>::resolve_creating(&who, funds);
 
-                T::VestingInterface::lock_under_vesting(&who, balance, vesting.clone())?;
+                T::VestingInterface::lock_under_vesting(&who, balance, vesting.clone())
+                    .map_err(DoClaimError::Vesting)?;
 
                 Self::update_total_claimable_balance();
 
@@ -404,7 +432,19 @@ pub mod pallet {
                 });
 
                 Ok(())
+            };
+
+            // This is what `with_storage_layer` does; it is not used here as it only takes
+            // the error types that any `DispatchError` converts into.
+            with_transaction(move || {
+                let result = process_claim();
+                if result.is_ok() {
+                    TransactionOutcome::Commit(Ok(result))
+                } else {
+                    TransactionOutcome::Rollback(Ok(result))
+                }
             })
+            .map_err(DoClaimError::StorageLayer)?
         }
 
         fn update_total_claimable_balance() {
