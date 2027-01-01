@@ -9,7 +9,10 @@ use frame_support::{
     assert_ok,
     traits::{Currency, GetStorageVersion, OnRuntimeUpgrade, StorageVersion},
 };
-use pallet_evm::GasWeightMapping as _;
+use pallet_transaction_payment_rpc_runtime_api::{
+    runtime_decl_for_transaction_payment_api::TransactionPaymentApi,
+    runtime_decl_for_transaction_payment_call_api::TransactionPaymentCallApi,
+};
 use sp_runtime::FixedPointNumber;
 
 use super::*;
@@ -256,28 +259,13 @@ fn evm_gas_price() {
     })
 }
 
-/// A test that validates the substrate-side fee estimate of a simple EVM balance transfer.
-/// Computes the fee via [`TransactionPayment::query_call_info`].
+/// A test that validates that the substrate-side fee estimate of a simple EVM balance transfer
+/// is the gas-based fee the transaction is charged: 2 HMND with the default fee params.
+/// Computes the fee via the `query_call_info` runtime API.
 ///
-/// This estimate is weight-based and is intentionally decoupled from the actual gas-based
-/// charge (~2 HMND, [`constants::evm_fees::FEE_PER_GAS_BASELINE`] scaled by the default EVM fee
-/// multiplier): Ethereum transactions do not pay their fees through the transaction payment,
-/// so this value is what substrate-side tooling would display, not what is charged.
-///
-/// The estimate has no target of its own: it is the gas of the transaction mapped to weight and
-/// priced via [`constants::fees::WEIGHT_TO_FEE_BASELINE`], so it moves whenever the baseline is
-/// fitted to the new weights of the native transfer. The test asserts this relation and not
-/// a particular amount.
-///
-/// The alternatives we considered to leaving the estimate as it falls out:
-///
-/// - answering the fee queries for the Ethereum transactions with the gas-based fee, which would
-///   make the estimate match the charge;
-/// - failing the fee queries for the Ethereum transactions with an error that says this is not
-///   the way to estimate their fee.
-///
-/// Both are custom logic that Frontier does not have, as it leaves the fee estimation of
-/// the Ethereum transactions to the Ethereum RPC.
+/// Ethereum transactions do not pay their fees through the transaction payment, so the runtime
+/// answers the fee queries for them with the gas limit priced at the current gas price, and not
+/// with the weight-based fee the transaction payment would compute.
 #[test]
 fn simple_evm_transaction_via_query_call_info() {
     // Build the state from the config.
@@ -286,44 +274,214 @@ fn simple_evm_transaction_via_query_call_info() {
         Timestamp::set(RuntimeOrigin::none(), 1000).unwrap();
         switch_block();
 
-        // Prepare a sample call to transfer 1 HMND.
-        // Pay the gas price the runtime charges: the baseline fee per gas scaled by the default EVM
+        // The gas price the runtime charges: the baseline fee per gas scaled by the default EVM
         // fee multiplier of 2.
-        let expected_max_fee_per_gas = 2 * constants::evm_fees::FEE_PER_GAS_BASELINE;
-        let max_fee_per_gas = <Runtime as pallet_evm::Config>::FeeCalculator::min_gas_price().0;
-        assert_eq!(max_fee_per_gas, expected_max_fee_per_gas.into());
+        let expected_fee_per_gas = 2 * constants::evm_fees::FEE_PER_GAS_BASELINE;
+        let fee_per_gas = <Runtime as pallet_evm::Config>::FeeCalculator::min_gas_price().0;
+        assert_eq!(fee_per_gas, expected_fee_per_gas.into());
 
-        let to = H160(hex_literal::hex!(
-            "0000000000000000000000000000000000000000"
-        ));
+        // Prepare a sample call to transfer 1 HMND.
+        let call = {
+            let to = H160(hex_literal::hex!(
+                "0000000000000000000000000000000000000000"
+            ));
 
-        let call = RuntimeCall::Ethereum(pallet_ethereum::Call::transact {
-            transaction: EthereumTransaction::EIP1559(EIP1559Transaction {
-                chain_id: <Runtime as pallet_evm::Config>::ChainId::get(),
-                nonce: 0.into(),
-                max_priority_fee_per_gas: 0.into(),
-                max_fee_per_gas,
-                gas_limit: 21000.into(), // simple transfer
-                action: ethereum::TransactionAction::Call(to),
-                value: U256::from(ONE_BALANCE_UNIT),
-                input: Default::default(),
-                access_list: Default::default(),
-                odd_y_parity: false,
-                r: Default::default(),
-                s: Default::default(),
-            }),
-        });
+            RuntimeCall::Ethereum(pallet_ethereum::Call::transact {
+                transaction: EthereumTransaction::EIP1559(EIP1559Transaction {
+                    chain_id: <Runtime as pallet_evm::Config>::ChainId::get(),
+                    nonce: 0.into(),
+                    max_priority_fee_per_gas: 0.into(),
+                    max_fee_per_gas: <Runtime as pallet_evm::Config>::FeeCalculator::min_gas_price(
+                    )
+                    .0,
+                    gas_limit: 21000.into(), // simple transfer
+                    action: ethereum::TransactionAction::Call(to),
+                    value: U256::from(ONE_BALANCE_UNIT),
+                    input: Default::default(),
+                    access_list: Default::default(),
+                    odd_y_parity: false,
+                    r: Default::default(),
+                    s: Default::default(),
+                }),
+            })
+        };
 
-        // The weight-derived fee estimate: 21000 gas mapped to weight and priced
-        // via `WEIGHT_TO_FEE_BASELINE`. This is not what an EVM transaction actually pays.
-        let weight = <Runtime as pallet_evm::Config>::GasWeightMapping::gas_to_weight(21000, false);
-        let expected_fee =
-            Balance::from(weight.ref_time()) * constants::fees::WEIGHT_TO_FEE_BASELINE;
+        let call_info =
+            <Runtime as TransactionPaymentCallApi<Block, Balance, RuntimeCall>>::query_call_info(
+                call, 0,
+            );
+
+        // The fee is the gas limit at the gas price.
+        assert_eq!(call_info.partial_fee, 21000 * expected_fee_per_gas);
+
+        // The expected fee that we aim to target: the baseline transfer fee scaled by the EVM fee
+        // multiplier, 2 HMND.
+        let expected_fee = 2 * BASELINE_TRANSFER_FEE;
 
         // The tolerance within which the actual fee is allowed to be around the expected fee.
-        let epsilon = expected_fee / 200;
+        let epsilon = expected_fee / 10;
 
-        assert_fee(call, 0, expected_fee, epsilon);
+        assert_within(call_info.partial_fee, expected_fee, epsilon);
+    })
+}
+
+/// A test that validates that all the fee queries answer with the same gas-based fee for
+/// an Ethereum transaction, and that the fee details report it as a whole.
+#[test]
+fn evm_transaction_fee_queries_agree() {
+    // Build the state from the config.
+    new_test_ext_with().execute_with(move || {
+        // Prepare a sample call to transfer 1 HMND.
+        let call = {
+            let to = H160(hex_literal::hex!(
+                "0000000000000000000000000000000000000000"
+            ));
+
+            RuntimeCall::Ethereum(pallet_ethereum::Call::transact {
+                transaction: EthereumTransaction::EIP1559(EIP1559Transaction {
+                    chain_id: <Runtime as pallet_evm::Config>::ChainId::get(),
+                    nonce: 0.into(),
+                    max_priority_fee_per_gas: 0.into(),
+                    max_fee_per_gas: <Runtime as pallet_evm::Config>::FeeCalculator::min_gas_price(
+                    )
+                    .0,
+                    gas_limit: 21000.into(), // simple transfer
+                    action: ethereum::TransactionAction::Call(to),
+                    value: U256::from(ONE_BALANCE_UNIT),
+                    input: Default::default(),
+                    access_list: Default::default(),
+                    odd_y_parity: false,
+                    r: Default::default(),
+                    s: Default::default(),
+                }),
+            })
+        };
+        let extrinsic = crate::UncheckedExtrinsic::new_unsigned(call.clone());
+        let len = extrinsic.encode().len().try_into().unwrap();
+
+        let expected_fee = 21000 * 2 * constants::evm_fees::FEE_PER_GAS_BASELINE;
+        let expected_fee_details = pallet_transaction_payment::FeeDetails {
+            inclusion_fee: Some(pallet_transaction_payment::InclusionFee {
+                base_fee: 0,
+                len_fee: 0,
+                adjusted_weight_fee: expected_fee,
+            }),
+            tip: 0,
+        };
+
+        let call_info =
+            <Runtime as TransactionPaymentCallApi<Block, Balance, RuntimeCall>>::query_call_info(
+                call.clone(),
+                len,
+            );
+        assert_eq!(call_info.partial_fee, expected_fee);
+
+        let call_fee_details = <Runtime as TransactionPaymentCallApi<
+            Block,
+            Balance,
+            RuntimeCall,
+        >>::query_call_fee_details(call, len);
+        assert_eq!(call_fee_details, expected_fee_details);
+
+        let info =
+            <Runtime as TransactionPaymentApi<Block, Balance>>::query_info(extrinsic.clone(), len);
+        assert_eq!(info.partial_fee, expected_fee);
+
+        let fee_details =
+            <Runtime as TransactionPaymentApi<Block, Balance>>::query_fee_details(extrinsic, len);
+        assert_eq!(fee_details, expected_fee_details);
+    })
+}
+
+/// A test that validates that the fee the fee queries answer with for an Ethereum transaction
+/// follows the gas limit of the transaction and the EVM fee multiplier.
+#[test]
+fn evm_transaction_fee_query_follows_gas_limit_and_evm_fee_multiplier() {
+    // Build the state from the config.
+    new_test_ext_with().execute_with(move || {
+        // Prepare a sample call to transfer 1 HMND with a gas limit above what it needs.
+        let call = {
+            let to = H160(hex_literal::hex!(
+                "0000000000000000000000000000000000000000"
+            ));
+
+            RuntimeCall::Ethereum(pallet_ethereum::Call::transact {
+                transaction: EthereumTransaction::EIP1559(EIP1559Transaction {
+                    chain_id: <Runtime as pallet_evm::Config>::ChainId::get(),
+                    nonce: 0.into(),
+                    max_priority_fee_per_gas: 0.into(),
+                    max_fee_per_gas: <Runtime as pallet_evm::Config>::FeeCalculator::min_gas_price(
+                    )
+                    .0,
+                    gas_limit: 100_000.into(),
+                    action: ethereum::TransactionAction::Call(to),
+                    value: U256::from(ONE_BALANCE_UNIT),
+                    input: Default::default(),
+                    access_list: Default::default(),
+                    odd_y_parity: false,
+                    r: Default::default(),
+                    s: Default::default(),
+                }),
+            })
+        };
+
+        let call_info =
+            <Runtime as TransactionPaymentCallApi<Block, Balance, RuntimeCall>>::query_call_info(
+                call.clone(),
+                0,
+            );
+        assert_eq!(
+            call_info.partial_fee,
+            100_000 * 2 * constants::evm_fees::FEE_PER_GAS_BASELINE
+        );
+
+        assert_ok!(HumanodeFeeParams::set_evm_fee_multiplier(
+            RuntimeOrigin::root(),
+            FixedU128::from_u32(3),
+        ));
+
+        let call_info =
+            <Runtime as TransactionPaymentCallApi<Block, Balance, RuntimeCall>>::query_call_info(
+                call, 0,
+            );
+        assert_eq!(
+            call_info.partial_fee,
+            100_000 * 3 * constants::evm_fees::FEE_PER_GAS_BASELINE
+        );
+    })
+}
+
+/// A test that validates that the fee queries answer with the weight-based fee of
+/// the transaction payment for the calls that are not Ethereum transactions.
+#[test]
+fn native_call_fee_queries_are_weight_based() {
+    // Build the state from the config.
+    new_test_ext_with().execute_with(move || {
+        let call = RuntimeCall::Balances(pallet_balances::Call::transfer_keep_alive {
+            dest: account_id("Bob").into(),
+            value: ONE_BALANCE_UNIT,
+        });
+        let len = 149;
+
+        let call_info =
+            <Runtime as TransactionPaymentCallApi<Block, Balance, RuntimeCall>>::query_call_info(
+                call.clone(),
+                len,
+            );
+        assert_eq!(
+            call_info,
+            TransactionPayment::query_call_info(call.clone(), len)
+        );
+
+        let call_fee_details = <Runtime as TransactionPaymentCallApi<
+            Block,
+            Balance,
+            RuntimeCall,
+        >>::query_call_fee_details(call.clone(), len);
+        assert_eq!(
+            call_fee_details,
+            TransactionPayment::query_call_fee_details(call, len)
+        );
     })
 }
 

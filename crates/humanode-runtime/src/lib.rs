@@ -91,6 +91,7 @@ mod dev_utils;
 mod display_moment;
 mod eth_low_s;
 pub mod eth_sig;
+mod ethereum_fee_queries;
 mod evm_swap;
 mod find_author;
 mod fixed_supply;
@@ -1520,13 +1521,21 @@ impl_runtime_apis! {
             uxt: <Block as BlockT>::Extrinsic,
             len: u32,
         ) -> pallet_transaction_payment_rpc_runtime_api::RuntimeDispatchInfo<Balance> {
-            TransactionPayment::query_info(uxt, len)
+            let ethereum_fee = ethereum_fee_queries::fee(&uxt.0.function);
+            let dispatch_info = TransactionPayment::query_info(uxt, len);
+            match ethereum_fee {
+                Some(fee) => ethereum_fee_queries::dispatch_info(dispatch_info, fee),
+                None => dispatch_info,
+            }
         }
         fn query_fee_details(
             uxt: <Block as BlockT>::Extrinsic,
             len: u32,
         ) -> pallet_transaction_payment::FeeDetails<Balance> {
-            TransactionPayment::query_fee_details(uxt, len)
+            match ethereum_fee_queries::fee(&uxt.0.function) {
+                Some(fee) => ethereum_fee_queries::fee_details(fee),
+                None => TransactionPayment::query_fee_details(uxt, len),
+            }
         }
         fn query_weight_to_fee(weight: Weight) -> Balance {
             TransactionPayment::weight_to_fee(weight)
@@ -1540,10 +1549,18 @@ impl_runtime_apis! {
         for Runtime
     {
         fn query_call_info(call: RuntimeCall, len: u32) -> pallet_transaction_payment::RuntimeDispatchInfo<Balance> {
-            TransactionPayment::query_call_info(call, len)
+            let ethereum_fee = ethereum_fee_queries::fee(&call);
+            let dispatch_info = TransactionPayment::query_call_info(call, len);
+            match ethereum_fee {
+                Some(fee) => ethereum_fee_queries::dispatch_info(dispatch_info, fee),
+                None => dispatch_info,
+            }
         }
         fn query_call_fee_details(call: RuntimeCall, len: u32) -> pallet_transaction_payment::FeeDetails<Balance> {
-            TransactionPayment::query_call_fee_details(call, len)
+            match ethereum_fee_queries::fee(&call) {
+                Some(fee) => ethereum_fee_queries::fee_details(fee),
+                None => TransactionPayment::query_call_fee_details(call, len),
+            }
         }
         fn query_weight_to_fee(weight: Weight) -> Balance {
             TransactionPayment::weight_to_fee(weight)
