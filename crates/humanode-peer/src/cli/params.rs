@@ -129,19 +129,3 @@ pub struct FrontierBackendParams {
     #[arg(long, default_value = "209715200")]
     pub frontier_sql_backend_cache_size: u64,
 }
-
-/// Shared CLI parameters used to configure time warp mode.
-#[derive(Debug, clap::Parser, Clone)]
-pub struct TimeWarpParams {
-    /// The time in the future when the warp is going to be started.
-    #[arg(long, requires = "time_warp_fork_timestamp")]
-    pub time_warp_revive_timestamp: Option<u64>,
-
-    /// The time of the last block that was finalized before the chain bricked.
-    #[arg(long)]
-    pub time_warp_fork_timestamp: Option<u64>,
-
-    /// Warp factor that is going to be adopted.
-    #[arg(long, requires = "time_warp_fork_timestamp")]
-    pub time_warp_factor: Option<u64>,
-}

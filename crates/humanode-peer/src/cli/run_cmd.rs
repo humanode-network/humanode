@@ -18,10 +18,6 @@ pub struct RunCmd {
     #[allow(missing_docs, clippy::missing_docs_in_private_items)]
     #[command(flatten)]
     pub ethereum_rpc_params: params::EthereumRpcParams,
-
-    #[allow(missing_docs, clippy::missing_docs_in_private_items)]
-    #[command(flatten)]
-    pub time_warp_params: params::TimeWarpParams,
 }
 
 impl SubstrateCliConfigurationProvider for RunCmd {
@@ -39,9 +35,5 @@ impl CliConfigurationExt for RunCmd {
 
     fn ethereum_rpc_params(&self) -> Option<&params::EthereumRpcParams> {
         Some(&self.ethereum_rpc_params)
-    }
-
-    fn time_warp_params(&self) -> Option<&params::TimeWarpParams> {
-        Some(&self.time_warp_params)
     }
 }

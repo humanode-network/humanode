@@ -615,15 +615,6 @@ Options:
           
           [default: 300]
 
-      --time-warp-revive-timestamp <TIME_WARP_REVIVE_TIMESTAMP>
-          The time in the future when the warp is going to be started
-
-      --time-warp-fork-timestamp <TIME_WARP_FORK_TIMESTAMP>
-          The time of the last block that was finalized before the chain bricked
-
-      --time-warp-factor <TIME_WARP_FACTOR>
-          Warp factor that is going to be adopted
-
   -h, --help
           Print help (see a summary with '-h')
 
