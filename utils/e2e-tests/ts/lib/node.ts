@@ -71,6 +71,7 @@ export const runNode = (
           validateStatus: (status) => status === 405,
         });
       } catch (error) {
+        attempts += 1;
         if (attempts > 100) {
           console.error(error);
           break;
@@ -79,6 +80,7 @@ export const runNode = (
       }
 
       resolve();
+      return;
     }
     reject(new Error("attempts exhausted"));
   });

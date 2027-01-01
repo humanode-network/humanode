@@ -16,7 +16,7 @@ wait_block_with_timeout() {
     fi
     if [[ "$SECONDS" -gt "$TIMEOUT" ]]; then
       printf "Terminated by timeout" >&2
-      exit
+      exit 1
     fi
   done
 }
