@@ -89,6 +89,7 @@ mod deauthentication_reason;
 #[cfg(test)]
 mod dev_utils;
 mod display_moment;
+mod eth_init_code;
 mod eth_low_s;
 pub mod eth_sig;
 mod evm_swap;
@@ -1000,6 +1001,23 @@ impl fp_self_contained::SelfContainedCall for RuntimeCall {
                         return Some(Err(
                             sp_runtime::transaction_validity::InvalidTransaction::Custom(
                                 fp_ethereum::TransactionValidationError::InvalidSignature as u8,
+                            )
+                            .into(),
+                        ));
+                    }
+
+                    // Rejects the contract creations with the init code over the limit
+                    // (EIP-3860).
+                    // The EVM fails such a creation without incrementing the nonce of the sender,
+                    // but charges for all of its gas limit, so the transaction could be included
+                    // over and over.
+                    if !eth_init_code::is_init_code_within_limit(
+                        transaction,
+                        <Runtime as pallet_evm::Config>::config().max_initcode_size,
+                    ) {
+                        return Some(Err(
+                            sp_runtime::transaction_validity::InvalidTransaction::Custom(
+                                fp_ethereum::TransactionValidationError::UnknownError as u8,
                             )
                             .into(),
                         ));

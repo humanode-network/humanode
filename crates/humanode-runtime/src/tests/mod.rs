@@ -1,6 +1,7 @@
 use super::*;
 
 mod claims_and_vesting;
+mod eth_init_code;
 mod eth_low_s;
 mod evm_swap;
 mod fees;
