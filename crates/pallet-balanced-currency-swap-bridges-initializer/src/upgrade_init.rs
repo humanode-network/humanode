@@ -26,6 +26,10 @@ pub fn on_runtime_upgrade<T: Config>() -> Weight {
             Err(err) => log::error!("error during bridges initialization: {err:?}"),
         }
 
+        // The markers record that the ask to initialize was handled, and not that
+        // the initialization succeeded, so they are updated after a failed attempt as well.
+        // This is intentional: a failed initialization is not attempted again at the next runtime
+        // upgrades until it is asked for anew.
         <LastInitializerVersion<T>>::put(CURRENT_BRIDGES_INITIALIZER_VERSION);
         <LastForceRebalanceAskCounter<T>>::put(current_force_rebalance_ask_counter);
         weight.saturating_accrue(T::DbWeight::get().writes(2));
