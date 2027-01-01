@@ -4,15 +4,11 @@ use sc_client_api::ProvideUncles;
 use sc_service::Arc;
 use sp_runtime::traits::Block;
 
-use crate::time_warp::TimeWarp;
-
 /// Create inherent data providers for block creation.
 #[derive(Debug)]
 pub struct Creator<Client> {
     /// Consensus slot duration.
     pub raw_slot_duration: sp_consensus_babe::SlotDuration,
-    /// Time warp peer mode.
-    pub time_warp: Option<TimeWarp>,
     /// Client.
     pub client: Arc<Client>,
 }
@@ -47,12 +43,6 @@ where
     ) -> Result<Self::InherentDataProviders, Box<dyn std::error::Error + Send + Sync>> {
         let timestamp = sp_timestamp::InherentDataProvider::from_system_time();
 
-        let timestamp = if let Some(time_warp) = &self.0.time_warp {
-            time_warp.apply_time_warp(timestamp.timestamp())
-        } else {
-            timestamp
-        };
-
         let slot =
             sp_consensus_babe::inherents::InherentDataProvider::from_timestamp_and_slot_duration(
                 *timestamp,
@@ -79,12 +69,6 @@ where
     ) -> Result<Self::InherentDataProviders, Box<dyn std::error::Error + Send + Sync>> {
         let timestamp = sp_timestamp::InherentDataProvider::from_system_time();
 
-        let timestamp = if let Some(time_warp) = &self.0.time_warp {
-            time_warp.apply_time_warp(timestamp.timestamp())
-        } else {
-            timestamp
-        };
-
         let slot =
             sp_consensus_babe::inherents::InherentDataProvider::from_timestamp_and_slot_duration(
                 *timestamp,
@@ -99,7 +83,6 @@ impl<Client> Clone for Creator<Client> {
     fn clone(&self) -> Self {
         Self {
             raw_slot_duration: self.raw_slot_duration,
-            time_warp: self.time_warp.clone(),
             client: Arc::clone(&self.client),
         }
     }

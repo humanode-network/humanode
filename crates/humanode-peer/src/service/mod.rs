@@ -107,7 +107,6 @@ pub fn new_partial(
 > {
     let Configuration {
         substrate: config,
-        time_warp: time_warp_config,
         frontier_backend: fronter_backend_config,
         ..
     } = config;
@@ -176,7 +175,6 @@ pub fn new_partial(
     let inherent_data_providers_creator = inherents::Creator {
         raw_slot_duration,
         client: Arc::clone(&client),
-        time_warp: time_warp_config.clone(),
     };
 
     let (import_queue, babe_worker_handle) = sc_consensus_babe::import_queue(

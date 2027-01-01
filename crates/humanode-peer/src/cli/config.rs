@@ -7,7 +7,6 @@ use crate::{
     chain_spec::Extensions,
     configuration::{self, Configuration},
     rpc_url::RpcUrl,
-    time_warp::{current_timestamp, TimeWarp, DEFAULT_WARP_FACTOR},
 };
 
 /// An extension to the [`sc_cli::CliConfiguration`] to enable us to pass custom params.
@@ -72,25 +71,11 @@ pub trait CliConfigurationExt: SubstrateCliConfigurationProvider {
             frontier_sql_backend_cache_size: fb_params.frontier_sql_backend_cache_size,
         };
 
-        let time_warp = self.time_warp_params().and_then(|params| {
-            params
-                .time_warp_fork_timestamp
-                .map(|fork_timestamp| TimeWarp {
-                    revive_timestamp: params
-                        .time_warp_revive_timestamp
-                        .unwrap_or_else(|| current_timestamp().into())
-                        .into(),
-                    fork_timestamp: fork_timestamp.into(),
-                    warp_factor: params.time_warp_factor.unwrap_or(DEFAULT_WARP_FACTOR),
-                })
-        });
-
         Ok(Configuration {
             substrate,
             bioauth_flow,
             ethereum_rpc,
             frontier_backend,
-            time_warp,
         })
     }
 
@@ -107,11 +92,6 @@ pub trait CliConfigurationExt: SubstrateCliConfigurationProvider {
     /// Provide the Frontier backend params.
     fn frontier_backend(&self) -> params::FrontierBackendParams {
         Default::default()
-    }
-
-    /// Provide the time warp related params, if available.
-    fn time_warp_params(&self) -> Option<&params::TimeWarpParams> {
-        None
     }
 }
 
