@@ -66,6 +66,33 @@ benchmarks! {
         assert_ok!(<T as Interface>::verify(currency_swap));
     }
 
+    swap_keep_alive {
+        let from = <T as Interface>::from_account_id();
+        let from_balance = <T as Interface>::from_balance();
+        let to = <T as Interface>::to_account_id();
+        let to_balance =  <T as Interface>::to_balance();
+        let init_balance: u32 = 1000;
+
+        let _ = <FromCurrencyOf<T>>::deposit_creating(&from, init_balance.into());
+
+        let from_balance_before = <FromCurrencyOf<T> as Currency<_>>::total_balance(&from);
+        let to_balance_before = <ToCurrencyOf<T> as Currency<_>>::total_balance(&to);
+
+        let currency_swap = <T as Interface>::prepare();
+
+        let origin = RawOrigin::Signed(from.clone());
+
+    }: _(origin, to.clone(), from_balance)
+    verify {
+        let from_balance_after = <FromCurrencyOf<T> as Currency<_>>::total_balance(&from);
+        let to_balance_after = <ToCurrencyOf<T> as Currency<_>>::total_balance(&to);
+
+        assert_eq!(from_balance_before - from_balance_after, from_balance);
+        assert_eq!(to_balance_after - to_balance_before, to_balance);
+
+        assert_ok!(<T as Interface>::verify(currency_swap));
+    }
+
     impl_benchmark_test_suite!(
         Pallet,
         crate::mock::new_test_ext(),

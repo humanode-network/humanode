@@ -618,6 +618,56 @@
     ]
   },
   {
+    "pallet": "pallet_currency_swap",
+    "instance": "CurrencySwap",
+    "benchmarks": [
+      {
+        "name": "swap",
+        "components": [],
+        "base_weight": 130797000,
+        "base_reads": 4,
+        "base_writes": 4,
+        "base_calculated_proof_size": 990,
+        "base_recorded_proof_size": 467,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [
+          "Storage: EvmSystem Account (r:2 w:2)",
+          "Proof Skipped: EvmSystem Account (max_values: None, max_size: None, mode: Ignored)",
+          "Storage: System Account (r:2 w:2)",
+          "Proof: System Account (max_values: None, max_size: Some(128), added: 2603, mode: Ignored)"
+        ],
+        "min_execution_time": 95270
+      },
+      {
+        "name": "swap_keep_alive",
+        "components": [],
+        "base_weight": 136257000,
+        "base_reads": 4,
+        "base_writes": 4,
+        "base_calculated_proof_size": 990,
+        "base_recorded_proof_size": 467,
+        "component_weight": [],
+        "component_reads": [],
+        "component_writes": [],
+        "component_calculated_proof_size": [],
+        "component_recorded_proof_size": [],
+        "component_ranges": [],
+        "comments": [
+          "Storage: EvmSystem Account (r:2 w:2)",
+          "Proof Skipped: EvmSystem Account (max_values: None, max_size: None, mode: Ignored)",
+          "Storage: System Account (r:2 w:2)",
+          "Proof: System Account (max_values: None, max_size: Some(128), added: 2603, mode: Ignored)"
+        ],
+        "min_execution_time": 95260
+      }
+    ]
+  },
+  {
     "pallet": "pallet_evm_accounts_mapping",
     "instance": "EvmAccountsMapping",
     "benchmarks": [

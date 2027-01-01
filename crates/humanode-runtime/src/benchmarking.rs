@@ -221,6 +221,32 @@ impl pallet_humanode_session::benchmarking::Interface for Runtime {
     }
 }
 
+impl pallet_currency_swap::benchmarking::Interface for Runtime {
+    type Data = ();
+
+    fn prepare() -> Self::Data {}
+
+    fn verify(_data: Self::Data) -> DispatchResult {
+        Ok(())
+    }
+
+    fn from_account_id() -> AccountId {
+        account_id("Alice")
+    }
+
+    fn from_balance() -> Balance {
+        SWAP_BALANCE
+    }
+
+    fn to_account_id() -> EvmAccountId {
+        H160(ethereum_address_from_secret(&eth_ecdsa_secret(b"Alice")).0)
+    }
+
+    fn to_balance() -> Balance {
+        SWAP_BALANCE
+    }
+}
+
 impl pallet_native_to_evm_swap::benchmarking::Interface for Runtime {
     fn from_native_account_id() -> AccountId {
         account_id("Alice")
