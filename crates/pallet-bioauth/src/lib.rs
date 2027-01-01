@@ -385,6 +385,43 @@ pub mod pallet {
         Ok(())
     }
 
+    // The variants mirror the errors of the pallet that the dispatch returns for the same limits.
+    #[allow(clippy::enum_variant_names)]
+    #[derive(Debug)]
+    enum AuthenticationLimitsError {
+        TooManyBytesInNonce,
+        TooManyNonces,
+        TooManyAuthentications,
+    }
+
+    /// Check that there is room for the incoming authentication attempt: that the nonce of
+    /// the auth ticket fits the size limit, and that neither the consumed nonces nor the active
+    /// authentications are at their limits.
+    fn check_authentication_limits<'a, T: Config>(
+        consumed_auth_ticket_nonces: &'a [BoundedAuthTicketNonce],
+        active_authentications: &'a [Authentication<T::ValidatorPublicKey, T::Moment>],
+        auth_ticket: &AuthTicket<T::ValidatorPublicKey>,
+    ) -> Result<(), AuthenticationLimitsError> {
+        let nonce_len = u32::try_from(auth_ticket.nonce.len()).unwrap_or(u32::MAX);
+        if nonce_len > AUTH_TICKET_NONCE_MAX_BYTES {
+            return Err(AuthenticationLimitsError::TooManyBytesInNonce);
+        }
+
+        let consumed_auth_ticket_nonces_len =
+            u32::try_from(consumed_auth_ticket_nonces.len()).unwrap_or(u32::MAX);
+        if consumed_auth_ticket_nonces_len >= T::MaxNonces::get() {
+            return Err(AuthenticationLimitsError::TooManyNonces);
+        }
+
+        let active_authentications_len =
+            u32::try_from(active_authentications.len()).unwrap_or(u32::MAX);
+        if active_authentications_len >= T::MaxAuthentications::get() {
+            return Err(AuthenticationLimitsError::TooManyAuthentications);
+        }
+
+        Ok(())
+    }
+
     /// Public API the pallet exposes to the runtime.
     impl<T: Config> Pallet<T> {
         pub fn is_authenticated(public_key: &<T as Config>::ValidatorPublicKey) -> bool {
@@ -646,6 +683,29 @@ pub mod pallet {
                         // again while already having an active authentication - so this means this
                         // transaction would've been valid if sent in the future.
                         InvalidTransaction::Future
+                    }
+                })
+            })?;
+
+            // Check the limits that the dispatch enforces.
+            // A transaction that fails at the dispatch is rolled back, so its nonce is not
+            // consumed, and nobody pays for it; without this check it could be included over
+            // and over while it is over a limit.
+            check_authentication_limits::<T>(
+                &consumed_auth_ticket_nonces,
+                &active_authentications,
+                &auth_ticket,
+            )
+            .map_err(|err| {
+                log::error!("Authentication attempt is over a limit: {err:?}");
+
+                TransactionValidityError::Invalid(match err {
+                    // The nonce is too long to ever be consumed.
+                    AuthenticationLimitsError::TooManyBytesInNonce => InvalidTransaction::Call,
+                    // There is no room for the authentication now, but there can be later.
+                    AuthenticationLimitsError::TooManyNonces
+                    | AuthenticationLimitsError::TooManyAuthentications => {
+                        InvalidTransaction::ExhaustsResources
                     }
                 })
             })?;

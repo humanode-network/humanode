@@ -1086,6 +1086,147 @@ fn signed_ext_check_bioauth_tx_denies_conflicting_public_keys() {
     })
 }
 
+/// This test verifies `SignedExt` logic for transaction processing when the number of
+/// authentications has reached the limit.
+#[test]
+fn signed_ext_check_bioauth_tx_denies_too_many_authentications() {
+    new_test_ext().execute_with(|| {
+        // Prepare the test precondition.
+        let expires_at = CHAIN_START + 2 * SLOT_DURATION;
+
+        let mut active_authentications = vec![];
+
+        for authentication in 0..MAX_AUTHENTICATIONS {
+            let public_key = bounded(format!("pk_{authentication}").as_bytes());
+            active_authentications.push(Authentication {
+                public_key,
+                expires_at,
+            });
+        }
+
+        let bounded_active_authentications =
+            make_bounded_active_authentications(active_authentications);
+
+        <ActiveAuthentications<Test>>::put(bounded_active_authentications);
+
+        // Set up mock expectations.
+        with_mock_validator_set_updater(|mock| {
+            mock.expect_update_validators_set().never();
+        });
+        with_mock_current_moment_provider(|mock| {
+            mock.expect_now().never();
+        });
+        with_mock_before_auth_hook_provider(|mock| {
+            mock.expect_hook().never();
+        });
+        with_mock_after_auth_hook_provider(|mock| {
+            mock.expect_hook().never();
+        });
+
+        // Prepare test input.
+        let input = make_input(
+            bounded(b"alice_pk"),
+            b"alice_auth_ticket_nonce",
+            b"should_be_valid",
+        );
+
+        // Make test.
+        let call = pallet_bioauth::Call::authenticate { req: input }.into();
+        let info = DispatchInfo::default();
+
+        assert_eq!(
+            CheckBioauthTx::<Test>(PhantomData).validate(&1, &call, &info, 1),
+            InvalidTransaction::ExhaustsResources.into()
+        );
+    })
+}
+
+/// This test verifies `SignedExt` logic for transaction processing when the number of nonces has
+/// reached the limit.
+#[test]
+fn signed_ext_check_bioauth_tx_denies_too_many_nonces() {
+    new_test_ext().execute_with(|| {
+        // Prepare the test precondition.
+        let mut consumed_auth_ticket_nonces = vec![];
+
+        for nonce in 0..MAX_NONCES {
+            consumed_auth_ticket_nonces
+                .push(format!("auth_ticket_nonce_{nonce}").as_bytes().to_vec());
+        }
+
+        let bounded_consumed_auth_ticket_nonces =
+            make_bounded_consumed_auth_nonces(consumed_auth_ticket_nonces);
+
+        <ConsumedAuthTicketNonces<Test>>::put(bounded_consumed_auth_ticket_nonces);
+
+        // Set up mock expectations.
+        with_mock_validator_set_updater(|mock| {
+            mock.expect_update_validators_set().never();
+        });
+        with_mock_current_moment_provider(|mock| {
+            mock.expect_now().never();
+        });
+        with_mock_before_auth_hook_provider(|mock| {
+            mock.expect_hook().never();
+        });
+        with_mock_after_auth_hook_provider(|mock| {
+            mock.expect_hook().never();
+        });
+
+        // Prepare test input.
+        let input = make_input(
+            bounded(b"alice_pk"),
+            b"alice_auth_ticket_nonce",
+            b"should_be_valid",
+        );
+
+        // Make test.
+        let call = pallet_bioauth::Call::authenticate { req: input }.into();
+        let info = DispatchInfo::default();
+
+        assert_eq!(
+            CheckBioauthTx::<Test>(PhantomData).validate(&1, &call, &info, 1),
+            InvalidTransaction::ExhaustsResources.into()
+        );
+    })
+}
+
+/// This test verifies `SignedExt` logic for transaction processing when the number of bytes at
+/// the nonce is over the limit.
+#[test]
+fn signed_ext_check_bioauth_tx_denies_too_many_bytes_in_nonce() {
+    new_test_ext().execute_with(|| {
+        // Prepare the test precondition.
+        let invalid_nonce = vec![1u8; (AUTH_TICKET_NONCE_MAX_BYTES + 1).try_into().unwrap()];
+
+        // Set up mock expectations.
+        with_mock_validator_set_updater(|mock| {
+            mock.expect_update_validators_set().never();
+        });
+        with_mock_current_moment_provider(|mock| {
+            mock.expect_now().never();
+        });
+        with_mock_before_auth_hook_provider(|mock| {
+            mock.expect_hook().never();
+        });
+        with_mock_after_auth_hook_provider(|mock| {
+            mock.expect_hook().never();
+        });
+
+        // Prepare test input.
+        let input = make_input(bounded(b"alice_pk"), &invalid_nonce, b"should_be_valid");
+
+        // Make test.
+        let call = pallet_bioauth::Call::authenticate { req: input }.into();
+        let info = DispatchInfo::default();
+
+        assert_eq!(
+            CheckBioauthTx::<Test>(PhantomData).validate(&1, &call, &info, 1),
+            InvalidTransaction::Call.into()
+        );
+    })
+}
+
 /// This test verifies that genesis initialization properly assigns the state and invokes
 /// the validators set init.
 #[test]
