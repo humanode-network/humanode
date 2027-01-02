@@ -19,7 +19,7 @@ updates:
     schedule:
       interval: "daily"
   - package-ecosystem: "docker"
-    directory: "/docker/"
+    directory: "/"
     schedule:
       interval: "weekly"
   - package-ecosystem: "npm"
