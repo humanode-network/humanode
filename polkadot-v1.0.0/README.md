@@ -21,7 +21,7 @@ Three of the Substrate commits are in our current base already, as backports on 
 
 | Range | Reviewed | Of |
 | --- | --- | --- |
-| Substrate | S001 to S020 | 171 |
+| Substrate | S001 to S171, all | 171 |
 | Frontier | none | 55 |
 
 The map of the upstream crates we use at this step is in [`used-crates.md`](used-crates.md), and
