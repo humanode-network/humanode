@@ -3,7 +3,8 @@
 The changes that matter to us in the step from `polkadot-v0.9.43` to `polkadot-v1.0.0`.
 [`METHOD.md`](../METHOD.md) says what "matter" means; everything else is in the indexes.
 
-**Read so far:** Substrate, all 171 commits; Frontier, none of 55.
+**Read so far:** Substrate, the diffs of all 171 commits, and not their PRs yet, so this
+report is from the diffs alone and is to be revised when the PRs are read; Frontier, none of 55.
 **Of the 171:** 17 matter (8 change the behaviour of a system we run, 3 are silent changes, 2 are fixes, 4 are new capabilities or directions), 27 change an API we use with
 no change in behaviour, 4 are in our base already, 123 are noise.
 

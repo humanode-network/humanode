@@ -3,7 +3,7 @@
 Every commit of [`polkadot-v0.9.43...polkadot-v1.0.0`](https://github.com/paritytech/substrate/compare/polkadot-v0.9.43...paritytech:substrate:polkadot-v1.0.0), in the upstream order, one sentence each.
 The tags are explained in [`METHOD.md`](../../METHOD.md). A number that is a link has a note.
 
-All 171 commits are reviewed.
+The diffs of all 171 commits are read; their PRs are not yet, so the lines are from the diffs alone.
 
 | # | Commit | PR | Tag | What it is |
 | --- | --- | --- | --- | --- |

@@ -23,6 +23,11 @@ Everything else is noise: CI, documentation, the pallets we do not use, and the 
 changes, including the ones in the pallets we do use. An API change that only breaks the build
 is not a finding: the bump PR finds it. It is mentioned in the index and no more.
 
+The unit of the review is the upstream PR, not only its commit. The diff says what changed;
+the PR says why, what was argued about, what the reviewers doubted, what was left for later
+and what it was followed by. All of it is read: the description, the discussion, the reviews
+and the inline review comments, and what the PR links to.
+
 Upstream is reviewed, not trusted. A commit is read as its PR would be reviewed: a bug, a
 weakened check, a migration that can misbehave on our state. A commit that upstream fixed or
 reverted later was flawed as it landed, and the note says so.
@@ -66,12 +71,39 @@ and the register of our workarounds.
 Each note has the same parts:
 
 1. **What it changes**, from the diff and not from the PR title.
+   **What the PR says**: what the discussion and the reviews add to the diff, when they add
+   anything: a doubt that was raised and not settled, a known limit, a follow-up that was
+   promised.
 2. **Where it meets our code**, as a file and a line; or why it does not.
 3. **Why it matters**: which of the four kinds it is.
 4. **The review of the change itself.**
 5. **What to verify**, when the answer needs a test or a run.
 
 Each part says whether it is verified by reading the code or is reasoning.
+
+## The checklist
+
+Every commit has a row in `<step>/substrate/CHECKLIST.md` or `<step>/frontier/CHECKLIST.md`.
+A commit is reviewed when every cell of its row is filled, and not before; the box of the
+commit in the tracking issue is ticked then. A commit that is noise gets the whole row as
+well: what makes a change matter is often in its discussion and not in its diff.
+
+| Column | What is done |
+| --- | --- |
+| Diff | the diff of the commit is read in full |
+| Description | the description of the PR is read |
+| Discussion | every comment of the PR is read; the cell holds their number |
+| Reviews | every review and every inline review comment is read; the cell holds their numbers |
+| Links | what the PR refers to is followed: the issues it closes, the PRs it continues, the PRs that continue, fix or revert it |
+| Used | what it touches is checked against the map of the crates we use |
+| Workarounds | it is checked against the register of our workarounds |
+| Ours | our code is searched for what the change affects |
+| After | a later fix or revert is looked for, in the range and in what the discussion points to |
+
+The numbers in the Discussion and the Reviews cells are the ones the PR has, so that a row
+shows the PR was opened and how much there was to read. A cell that does not apply holds
+`-`, with the reason in the note when it is not plain. Several PRs in one commit get a row
+each.
 
 ## The index
 
@@ -104,9 +136,12 @@ The first four go to the report.
 2. List the commits of each range and number them (`<step>/data/`).
 3. Build `<step>/used-crates.md` from the lockfile, and mark what each commit touches.
 4. Refresh `workarounds.md` from our code.
-5. Read the commits in order, a batch at a time: the index line for each, a note for the ones
-   that matter.
-6. Update `<step>/REPORT.md` after each batch.
-7. Open the tracking issue with the list of the commits.
+5. Fetch every PR of the range: the description, the comments, the reviews and the inline
+   review comments.
+6. Read the commits and their PRs in order, a batch at a time: the row of the checklist and
+   the index line for each, a note for the ones that matter.
+7. Update `<step>/REPORT.md` after each batch.
+8. Open the tracking issue with the list of the commits, and tick a commit when its row of the
+   checklist is complete.
 
 The steps go one release at a time.
