@@ -140,6 +140,13 @@ One table row per commit: the number, the short hash, the upstream PR, a tag, an
 
 The first four go to the report.
 
+## What is not published
+
+A review can find a weakness in what we run today. Such a finding is not written into the
+files of this branch, the tracking issue or a PR, as they are public. It goes into the `local/`
+directory of the checkout of this branch, which git ignores, and is raised with the
+maintainers directly. The published notes say only what the upstream change does.
+
 ## Where things live
 
 - The analysis is on an orphan branch of this repository, `upstream-review`, with a directory
