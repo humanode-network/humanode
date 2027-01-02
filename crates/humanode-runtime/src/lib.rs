@@ -688,9 +688,13 @@ impl pallet_evm::Config for Runtime {
     type OnChargeTransaction =
         fixed_supply::EvmTransactionCharger<EvmBalances, evm_swap::FeesPotProxy>;
     type OnCreate = ();
-    type FindAuthor = find_author::FindAuthorTruncated<
-        find_author::FindAuthorFromSession<find_author::FindAuthorBabe, BabeId>,
-    >;
+    // The EVM is given no block author, so the `COINBASE` opcode and the beneficiary of
+    // the Ethereum blocks are the zero address.
+    // The author of a block is a native account, which has no EVM address of its own, and
+    // the EVM fees do not go to the author either: they go to the fees pot.
+    // It also keeps the `COINBASE` opcode as cheap to execute as the EVM charges for it, as
+    // there is nothing to look up.
+    type FindAuthor = ();
     type GasLimitPovSizeRatio = GasLimitPovSizeRatio;
     type Timestamp = Timestamp;
     type WeightInfo = pallet_evm::weights::SubstrateWeight<Runtime>;
