@@ -76,7 +76,14 @@ pub mod im_online {
 
 /// Equivocation constants.
 pub mod equivocation {
-    pub const REPORT_LONGEVITY: u64 = 3 * super::babe::EPOCH_DURATION_IN_BLOCKS as u64;
+    /// For how many sessions an equivocation can be reported after it took place.
+    pub const REPORT_LONGEVITY_IN_SESSIONS: u64 = 3;
+
+    /// For how many blocks an equivocation can be reported after it took place.
+    ///
+    /// A session lasts for an epoch, so this is [`REPORT_LONGEVITY_IN_SESSIONS`] in blocks.
+    pub const REPORT_LONGEVITY_IN_BLOCKS: u64 =
+        REPORT_LONGEVITY_IN_SESSIONS * super::babe::EPOCH_DURATION_IN_BLOCKS as u64;
 }
 
 // Constants conditions.

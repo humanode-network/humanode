@@ -8,4 +8,5 @@ mod fees;
 mod fixed_supply;
 mod frontier_precompiles;
 mod genesis_config;
+mod grandpa_set_id_session_entries_pruner;
 mod offence_handler;

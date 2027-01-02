@@ -96,6 +96,7 @@ mod ethereum_fee_queries;
 mod evm_swap;
 mod find_author;
 mod fixed_supply;
+mod grandpa_set_id_session_entries_pruner;
 pub mod robonode;
 pub mod storage_version_initializer;
 #[cfg(test)]
@@ -108,7 +109,7 @@ pub use constants::{
     babe::{BABE_GENESIS_EPOCH_CONFIG, EPOCH_DURATION_IN_SLOTS, MAX_AUTHORITIES, SLOT_DURATION},
     bioauth::{AUTHENTICATIONS_EXPIRE_AFTER, MAX_AUTHENTICATIONS, MAX_NONCES},
     block_time::MILLISECS_PER_BLOCK,
-    equivocation::REPORT_LONGEVITY,
+    equivocation::{REPORT_LONGEVITY_IN_BLOCKS, REPORT_LONGEVITY_IN_SESSIONS},
     ethereum::EXTRA_DATA_LENGTH,
     im_online::{MAX_KEYS, MAX_PEER_DATA_ENCODING_SIZE, MAX_PEER_IN_HEARTBEATS},
 };
@@ -324,7 +325,7 @@ impl pallet_babe::Config for Runtime {
         Self,
         HumanodeOffences,
         Historical,
-        ConstU64<REPORT_LONGEVITY>,
+        ConstU64<REPORT_LONGEVITY_IN_BLOCKS>,
     >;
 
     type WeightInfo = (); // TODO(#578): babe weights are broken
@@ -365,12 +366,14 @@ impl pallet_grandpa::Config for Runtime {
         Self,
         HumanodeOffences,
         Historical,
-        ConstU64<REPORT_LONGEVITY>,
+        ConstU64<REPORT_LONGEVITY_IN_BLOCKS>,
     >;
 
     type WeightInfo = (); // TODO(#578): grandpa weights are broken
     type MaxAuthorities = ConstU32<MAX_AUTHORITIES>;
-    type MaxSetIdSessionEntries = ConstU64<REPORT_LONGEVITY>;
+    // A report for a set is checked against the entry of the set before it as well, so an entry
+    // more than the sets to take the reports for is kept.
+    type MaxSetIdSessionEntries = ConstU64<{ REPORT_LONGEVITY_IN_SESSIONS + 1 }>;
 }
 
 /// A timestamp: milliseconds since the unix epoch.
@@ -941,6 +944,7 @@ pub type Executive = frame_executive::Executive<
             NativeFeeMultiplierBeforeFeeParams,
             EvmFeeMultiplierBeforeFeeParams,
         >,
+        grandpa_set_id_session_entries_pruner::GrandpaSetIdSessionEntriesPruner<Runtime>,
     ),
 >;
 
