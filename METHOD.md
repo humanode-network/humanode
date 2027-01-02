@@ -52,7 +52,7 @@ A commit that is noise gets its line in the index and nothing else.
 ## Numbering
 
 The commits of a range are numbered in the upstream order: `S001`... for Substrate, `F001`...
-for Frontier. The number is the same in the tracking issue, in the index and in the notes.
+for Frontier. The number is the same in the checklist, in the index and in the notes.
 
 ## The files
 
@@ -91,8 +91,8 @@ Each part says whether it is verified by reading the code or is reasoning.
 ## The checklist
 
 Every commit has a row in `<step>/substrate/CHECKLIST.md` or `<step>/frontier/CHECKLIST.md`.
-A commit is reviewed when every cell of its row is filled, and not before; the box of the
-commit in the tracking issue is ticked then. A commit that is noise gets the whole row as
+A commit is reviewed when every cell of its row is filled, and not before. The checklists are
+where the progress of a step is tracked. A commit that is noise gets the whole row as
 well: what makes a change matter is often in its discussion and not in its diff.
 
 | Column | What is done |
@@ -135,8 +135,8 @@ The first four go to the report.
 
 - The analysis is on an orphan branch of this repository, `upstream-review`, with a directory
   per step. It shares no history with `master` and is never merged. It gets a commit per batch.
-- The tracking issue lists the commits only, as a flat list of checkboxes with the numbers and
-  the links to the upstream commits, and links to the branch.
+- The tracking issue of a step is short: the two ranges and the links to the branch. It does
+  not list the commits; the checklists do.
 - The issues and the PRs that the team prepared before are left as they are; this work gets
   new ones.
 
@@ -152,7 +152,6 @@ The first four go to the report.
 6. Read the commits and their PRs in order, a batch at a time: the row of the checklist and
    the index line for each, a note for the ones that matter.
 7. Update `<step>/REPORT.md` after each batch.
-8. Open the tracking issue with the list of the commits, and tick a commit when its row of the
-   checklist is complete.
+8. Open the tracking issue of the step, with the ranges and the links to the branch.
 
 The steps go one release at a time.
