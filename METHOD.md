@@ -1,6 +1,6 @@
 # Method
 
-How an upstream upgrade step is reviewed here. It is written down so that every step is done
+How a step of the Substrate update is reviewed here. It is written down so that every step is done
 the same way, by anyone.
 
 ## What the review is for
@@ -149,7 +149,7 @@ maintainers directly. The published notes say only what the upstream change does
 
 ## Where things live
 
-- The analysis is on an orphan branch of this repository, `upstream-review`, with a directory
+- The analysis is on an orphan branch of this repository, `substrate-update-review`, with a directory
   per step. It shares no history with `master` and is never merged. It gets a commit per batch.
 - The tracking issue of a step is short: the two ranges and the links to the branch. It does
   not list the commits; the checklists do.

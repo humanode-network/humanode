@@ -1,4 +1,4 @@
-# Upstream review
+# Substrate update review
 
 The reviews of the upstream commits of the upgrade steps of `humanode-network/humanode`:
 every commit of Substrate and of Frontier between two releases is read, to find what changes

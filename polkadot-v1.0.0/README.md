@@ -1,4 +1,4 @@
-# Upstream review: `polkadot-v0.9.43` to `polkadot-v1.0.0`
+# Substrate update review: `polkadot-v0.9.43` to `polkadot-v1.0.0`
 
 The review of the upstream commits of one upgrade step of `humanode-network/humanode`.
 [`METHOD.md`](../METHOD.md) says how the review is done.
