@@ -105,7 +105,7 @@ S103	9fc3fd01d599e5df7b2d42a9ec9499455a7d9db7	2023-06-18	wangjj9219	2	2	2	frame-
 S104	31cf3d376b2887d8102df871e51c01bc7cd0aa9c	2023-06-18	Oliver Tale-Yazdi	1	2	2	frame-benchmarking-cli		0	pallet benchmarking: Bump default steps and repeat (#14408)
 S105	ae1a608c91a5da441a0ee7c26a4d5d410713580d	2023-06-18	Gavin Wood	25	3382	1410	frame-support,sp-core,sp-runtime		8	Society v2 (#11324)
 S106	2e7fde832b77b242269b136f1c3b6fffef86f9b6	2023-06-19	Oliver Tale-Yazdi	1	84	45	sc-basic-authorship		0	Refactor `BlockBuilder::propose_with` (#14405)
-S107	a626589bf9363b0b8659b75a1cf18a246cf1ed58	2023-06-19	Oleg Plakida	52	5126	4928	frame-benchmarking,frame-support,frame-system,pallet-balances,pallet-im-online,pallet-multisig,pallet-session,pallet-sudo,pallet-timestamp,pallet-utility		39	".git/.scripts/commands/bench-vm/bench-vm.sh" all (#13933)
+S107	a626589bf9363b0b8659b75a1cf18a246cf1ed58	2023-06-19	Oleg Plakida	52	5126	4928	frame-benchmarking,frame-support,frame-system,pallet-balances,pallet-im-online,pallet-multisig,pallet-session,pallet-sudo,pallet-timestamp,pallet-utility		39	""".git/.scripts/commands/bench-vm/bench-vm.sh"" all (#13933)"
 S108	0e9c1cef3cd16730846a7ca99a26cb26bfd1d95f	2023-06-19	Kian Paimani	1	26	16			0	Update DOCUMENTATION_GUIDELINES.md (#14369)
 S109	242858f392ad3062c9d3b2fe6c34989c1839c66c	2023-06-20	Mira Ressel	10	18	19			2	ci: bump ci image for rust 1.70 (#14399)
 S110	8bf628dd250b085380c7c618383b6f72c10e4f79	2023-06-20	PG Herveou	8	152	104			1	Update contract multi-block migration (#14313)
