@@ -62,14 +62,14 @@ describe("`trace_filter` tests to verify general logic", () => {
       secondBlockNumber - firstBlockNumber + 1n,
     );
 
-    for (const index in response.length) {
-      const blockNumber = response[index].blockNumber;
-      expect(blockNumber).to.equal(firstBlockNumber + index);
+    for (const [index, trace] of response.entries()) {
+      const blockNumber = BigInt(trace.blockNumber);
+      expect(blockNumber).to.equal(firstBlockNumber + BigInt(index));
       if (
-        blockNumber == firstBlockNumber ||
-        blockNumber == secondBlockNumberHex
+        blockNumber === firstBlockNumber ||
+        blockNumber === secondBlockNumber
       ) {
-        expect(response[index].transactionPosition).to.equal(0);
+        expect(trace.transactionPosition).to.equal(0);
       }
     }
   });
