@@ -39,6 +39,15 @@ Upstream is reviewed, not trusted. A commit is read as its PR would be reviewed:
 weakened check, a migration that can misbehave on our state. A commit that upstream fixed or
 reverted later was flawed as it landed, and the note says so.
 
+## The much discussed PRs
+
+A long discussion says that something in the PR was not trivial, whatever its diff looks like
+and whether or not it touches what we use. A PR with 30 or more comments and inline review
+comments together is much discussed. It gets a note in any case, also when its commit is
+noise for us: what the argument was about, what was settled and how, and what was left open.
+For a PR in a crate we do not use, the note can be two sentences. The report lists the much
+discussed PRs of the range in a section of their own, a line each.
+
 ## The three layers
 
 | Layer | File | Holds |
