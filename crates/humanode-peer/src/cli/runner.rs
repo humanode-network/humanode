@@ -12,10 +12,37 @@ use super::{utils::application_error, CliConfigurationExt, Root};
 use crate::configuration::Configuration;
 
 /// Run a future until it completes or a signal is received.
+#[cfg(unix)]
 async fn with_signal<F, E>(future: F) -> std::result::Result<(), E>
 where
     F: Future<Output = std::result::Result<(), E>>,
-    E: std::error::Error + Send + Sync + 'static,
+    E: std::error::Error + Send + Sync + 'static + From<ServiceError>,
+{
+    // Allow integer arithmetic for tokio select macro.
+    #![allow(clippy::arithmetic_side_effects)]
+
+    use tokio::signal::unix::{signal, SignalKind};
+
+    let mut termination_signal = signal(SignalKind::terminate()).map_err(ServiceError::Io)?;
+
+    tokio::select! {
+        res = future => res?,
+        _ = tokio::signal::ctrl_c() => {
+            tracing::info!("Got Ctrl+C");
+        }
+        _ = termination_signal.recv() => {
+            tracing::info!("Got the termination signal");
+        }
+    };
+    Ok(())
+}
+
+/// Run a future until it completes or a signal is received.
+#[cfg(not(unix))]
+async fn with_signal<F, E>(future: F) -> std::result::Result<(), E>
+where
+    F: Future<Output = std::result::Result<(), E>>,
+    E: std::error::Error + Send + Sync + 'static + From<ServiceError>,
 {
     // Allow integer arithmetic for tokio select macro.
     #![allow(clippy::arithmetic_side_effects)]
