@@ -13,7 +13,6 @@ use primitives_ethereum::{EcdsaSignature, EthereumAddress};
 use sp_runtime::traits::{DispatchInfoOf, SignedExtension};
 
 use super::*;
-use crate::{traits::verify_ethereum_signature, types::EthereumSignatureMessageParams};
 
 impl<T: Config> Pallet<T> {
     /// Validate that the `claim` is correct and should be allowed for inclusion.
@@ -24,26 +23,30 @@ impl<T: Config> Pallet<T> {
         ethereum_address: &EthereumAddress,
         ethereum_signature: &EcdsaSignature,
     ) -> TransactionValidity {
-        // Check the signature.
-        let message_params = EthereumSignatureMessageParams {
-            account_id: who.clone(),
-            ethereum_address: *ethereum_address,
-        };
-        if !verify_ethereum_signature::<<T as Config>::EthereumSignatureVerifier>(
-            ethereum_signature,
-            &message_params,
-            ethereum_address,
-        ) {
-            return InvalidTransaction::BadProof.into();
-        }
+        // The call is free, and a claim that fails stays in place, so a call that is bound to
+        // fail could be included over and over at no cost.
+        // The claim is made here and its changes are rolled back, so that the call is only let
+        // through when it is going to succeed.
+        let result = frame_support::storage::with_transaction(|| {
+            frame_support::storage::TransactionOutcome::Rollback(Ok::<_, DispatchError>(
+                Self::do_claim(who.clone(), *ethereum_address, *ethereum_signature),
+            ))
+        });
 
-        // Check the presence of a claim.
-        if !<Claims<T>>::contains_key(ethereum_address) {
-            return InvalidTransaction::Call.into();
+        match result {
+            // All good, letting through.
+            Ok(Ok(())) => Ok(ValidTransaction::default()),
+            Ok(Err(DoClaimError::InvalidSignature)) => InvalidTransaction::BadProof.into(),
+            // There is no claim, the claim can not be processed, or it can not be made in
+            // a transaction to roll back.
+            Ok(Err(
+                DoClaimError::NoClaim
+                | DoClaimError::Withdraw(_)
+                | DoClaimError::Vesting(_)
+                | DoClaimError::StorageLayer(_),
+            ))
+            | Err(_) => InvalidTransaction::Call.into(),
         }
-
-        // All good, letting through.
-        Ok(ValidTransaction::default())
     }
 }
 
