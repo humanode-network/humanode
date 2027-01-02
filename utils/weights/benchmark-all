@@ -48,7 +48,7 @@ case "${BENCHMARK_MODE:?Specify the benchmark mode}" in
   DEFAULT_REPEAT=20
   DEFAULT_EXTERNAL_REPEAT=20
   ;;
-"*")
+*)
   printf "Unknown mode: %s\n" "$BENCHMARK_MODE" >&2
   exit 1
   ;;
