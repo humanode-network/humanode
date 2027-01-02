@@ -23,10 +23,17 @@ Everything else is noise: CI, documentation, the pallets we do not use, and the 
 changes, including the ones in the pallets we do use. An API change that only breaks the build
 is not a finding: the bump PR finds it. It is mentioned in the index and no more.
 
-The unit of the review is the upstream PR, not only its commit. The diff says what changed;
-the PR says why, what was argued about, what the reviewers doubted, what was left for later
-and what it was followed by. All of it is read: the description, the discussion, the reviews
-and the inline review comments, and what the PR links to.
+The unit of the review is the commit: every commit of a range is covered. When a commit
+comes from a PR, the PR is what is looked at. The diff says what changed; the PR says why,
+what was argued about, what the reviewers doubted, what was left for later and what it was
+followed by. All of it is read: the description, the discussion, the reviews and the inline
+review comments, and what the PR links to. A commit with no PR is reviewed from its diff and
+its message, and that it has no PR is recorded.
+
+A commit that GitHub made and signed when the PR was merged is the PR as it was reviewed. A
+commit that is not signed by GitHub was put there another way, a rebase or a push by hand, and
+can differ from what the PR shows. Such a commit gets an extra check: its diff is compared
+with the diff of the PR, and any difference is reviewed as a change of its own.
 
 Upstream is reviewed, not trusted. A commit is read as its PR would be reviewed: a bug, a
 weakened check, a migration that can misbehave on our state. A commit that upstream fixed or
@@ -90,6 +97,9 @@ well: what makes a change matter is often in its discussion and not in its diff.
 
 | Column | What is done |
 | --- | --- |
+| Origin | where the commit comes from: the number of its PR, or `direct` when it has none |
+| Signed | whether the commit is made and signed by GitHub: `github`, or who committed it |
+| Same | for a commit that is not signed by GitHub: its diff is compared with the diff of the PR; `-` for the ones GitHub signed |
 | Diff | the diff of the commit is read in full |
 | Description | the description of the PR is read |
 | Discussion | every comment of the PR is read; the cell holds their number |
@@ -136,8 +146,9 @@ The first four go to the report.
 2. List the commits of each range and number them (`<step>/data/`).
 3. Build `<step>/used-crates.md` from the lockfile, and mark what each commit touches.
 4. Refresh `workarounds.md` from our code.
-5. Fetch every PR of the range: the description, the comments, the reviews and the inline
-   review comments.
+5. For every commit, find its PR and whether GitHub made and signed it. Fetch every PR of the
+   range: the description, the comments, the reviews and the inline review comments. Compare
+   the diff of every commit that GitHub did not sign with the diff of its PR.
 6. Read the commits and their PRs in order, a batch at a time: the row of the checklist and
    the index line for each, a note for the ones that matter.
 7. Update `<step>/REPORT.md` after each batch.
